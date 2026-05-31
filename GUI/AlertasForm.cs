@@ -15,11 +15,24 @@ namespace GUI
         public AlertasForm()
         {
             InitializeComponent();
+            CargarColores();
         }
 
-        private void AlertasForm_Load(object sender, EventArgs e)
+        private void CargarColores()
         {
-
+            foreach (Control btns in this.Controls)
+            {
+                if (btns.GetType() == typeof(Button))
+                {
+                    Button btn = (Button)btns;
+                    btn.BackColor = Colores.ColorPrimario;
+                    btn.ForeColor = Color.White;
+                    btn.FlatAppearance.BorderColor = Colores.ColorSecundario;
+                }
+            }
+            lblLotesAVencer.ForeColor = Colores.ColorPrimario;
+            lblProductosAgotados.ForeColor = Colores.ColorPrimario;
+            lblProductosAlMinimo.ForeColor = Colores.ColorPrimario;
         }
     }
 }
