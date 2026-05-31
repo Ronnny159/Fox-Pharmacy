@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -12,12 +13,14 @@ namespace GUI
 {
     public partial class InventarioForm : Form
     {
+        [SupportedOSPlatform("windows")]
         public InventarioForm()
         {
             InitializeComponent();
             CargarColores();
         }
 
+        [SupportedOSPlatform("windows")]
         private void CargarColores()
         {
             foreach (Control btns in this.Controls)

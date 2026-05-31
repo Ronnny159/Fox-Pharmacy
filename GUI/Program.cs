@@ -3,6 +3,7 @@ using DAL;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows.Forms;
 using System;
+using System.Runtime.Versioning;
 
 namespace GUI;
 
@@ -11,6 +12,7 @@ internal static class Program
     public static IServiceProvider ServiceProvider { get; private set; } = null!;
 
     [STAThread]
+    [SupportedOSPlatform("windows")]
     static void Main()
     {
 
@@ -41,6 +43,7 @@ internal static class Program
         ServiceProvider = servicios.BuildServiceProvider();
 
         // Ejecutar la aplicación
+
         using (var scope = ServiceProvider.CreateScope())
         {
             var loginForm = scope.ServiceProvider.GetRequiredService<LoginForm>();

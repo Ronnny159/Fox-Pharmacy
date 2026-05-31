@@ -6,10 +6,12 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Runtime.Versioning;
 using System.Windows.Forms;
 
 namespace GUI
 {
+    [SupportedOSPlatform("windows")]
     public partial class ReportesForm : Form
     {
         public ReportesForm()

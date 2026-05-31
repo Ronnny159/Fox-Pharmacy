@@ -7,17 +7,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.Versioning;
 
 namespace GUI
 {
     public partial class ProductosForm : Form
     {
+        [SupportedOSPlatform("windows")]
         public ProductosForm()
         {
             InitializeComponent();
             CargarColores();
         }
 
+        [SupportedOSPlatform("windows")]
         private void CargarColores()
         {
             foreach (Control btns in this.Controls)
@@ -40,7 +43,7 @@ namespace GUI
             lblBuscarPorId.ForeColor = Colores.ColorSecundario;
             
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnDetallesProducto_Click(object sender, EventArgs e)
         {
             DetallesProductoForm main = new DetallesProductoForm();

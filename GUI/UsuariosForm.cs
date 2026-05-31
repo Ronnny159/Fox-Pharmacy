@@ -7,17 +7,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.Versioning;
 
 namespace GUI
 {
     public partial class UsuariosForm : Form
     {
+        [SupportedOSPlatform("windows")]
         public UsuariosForm()
         {
             InitializeComponent();
             CargarColores();
         }
 
+        [SupportedOSPlatform("windows")]
         private void CargarColores()
         {
             foreach (Control btns in this.Controls)

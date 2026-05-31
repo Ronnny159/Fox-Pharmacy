@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace GUI
 {
@@ -19,6 +20,7 @@ namespace GUI
         private int tempIndex;
         private Form activeForm;
 
+        [SupportedOSPlatform("windows")]
         public MainForm()
         {
             InitializeComponent();
@@ -47,6 +49,7 @@ namespace GUI
             return ColorTranslator.FromHtml(color);
         }
 
+        [SupportedOSPlatform("windows")]
         private void ActivateButton(object senderBtn)
         {
             if (senderBtn != null)
@@ -68,6 +71,7 @@ namespace GUI
             }
         }
 
+        [SupportedOSPlatform("windows")]
         private void DisableButton()
         {
             foreach (Control previousBtn in panelMenu.Controls)
@@ -82,6 +86,7 @@ namespace GUI
 
         }
 
+        [SupportedOSPlatform("windows")]
         private void AbrirFormHijo(Form childForm, object senderBtn)
         {
             if(activeForm != null)
@@ -101,6 +106,7 @@ namespace GUI
             lblTitulo.Text = childForm.Text.Substring(0, childForm.Text.Length - 4).ToUpper();
         }
 
+        [SupportedOSPlatform("windows")]
         private void Reset()
         {
             DisableButton();
@@ -112,65 +118,67 @@ namespace GUI
         }
 
         //buttons para forms
+        [SupportedOSPlatform("windows")]
         private void btnProductos_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.ProductosForm(), sender);
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnInventario_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.InventarioForm(), sender);
         }
-
+        [SupportedOSPlatform("windows6.1")]
         private void btnClientes_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.ClientesForm(), sender);
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnVentas_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.VentasForm(), sender);
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnUsuarios_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.UsuariosForm(), sender);
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnReportes_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.ReportesForm(), sender);
         }
+        [SupportedOSPlatform("windows")]
         private void btnAlertas_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.AlertasForm(), sender);
         }
 
         //Eventos
-
+        [SupportedOSPlatform("windows")]
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
             AbrirFormHijo(new GUI.ConfiguracionForm(), sender);
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnCerrarFormHijo_Click(object sender, EventArgs e)
         {
             if(activeForm!=null)
                 activeForm.Close();
             Reset();
         }
-
+        [SupportedOSPlatform("windows")]
         private void panelTitulo_MouseDown(object sender, MouseEventArgs e)
         {
             ReleaseCapture();
             SendMessage(this.Handle, 0x112, 0xf012, 0);
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnMaximizar_Click(object sender, EventArgs e)
         {
             if(WindowState == FormWindowState.Normal)
@@ -178,7 +186,7 @@ namespace GUI
             else
                 this.WindowState = FormWindowState.Normal;
         }
-
+        [SupportedOSPlatform("windows")]
         private void btnMinimizar_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
