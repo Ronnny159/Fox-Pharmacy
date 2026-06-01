@@ -19,9 +19,10 @@ namespace GUI
         private Random random;
         private int tempIndex;
         private Form activeForm;
+        private int _usuarioId; 
 
         [SupportedOSPlatform("windows")]
-        public MainForm()
+        public MainForm(int usuarioId)
         {
             InitializeComponent();
             random = new Random();
@@ -29,6 +30,7 @@ namespace GUI
             this.Text = string.Empty;
             this.ControlBox = false;
             this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
+            _usuarioId = usuarioId;
         }
         //Metodos y dlls
         [DllImport("user32.dll", EntryPoint = "ReleaseCapture")]
@@ -153,12 +155,11 @@ namespace GUI
         {
             AbrirFormHijo(new GUI.AlertasForm(), sender);
         }
-
-        //Eventos
         [SupportedOSPlatform("windows")]
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.ConfiguracionForm(), sender);
+            ConfiguracionForm config = new ConfiguracionForm(_usuarioId);  // ← Pasar el ID
+            config.ShowDialog();
         }
         [SupportedOSPlatform("windows")]
         private void btnCerrarFormHijo_Click(object sender, EventArgs e)

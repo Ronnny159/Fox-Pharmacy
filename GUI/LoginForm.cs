@@ -4,14 +4,8 @@ using BLL.Services;
 using DAL.DAO;
 using DAL.Core;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
 using System.Runtime.Versioning;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace GUI
@@ -61,35 +55,57 @@ namespace GUI
 
         private void btnRegistrarse_Click(object sender, EventArgs e)
         {
-            
+            // Funcionalidad pendiente
         }
 
         private void btnIniciarSesion_Click(object sender, EventArgs e)
         {
-           
+            // Funcionalidad pendiente
         }
 
         private void btnEntrar_Click(object sender, EventArgs e)
         {
-            ResultadoOperacion resultado = _usuarioService.Autenticar(
-                txtUsuario.Text,
-                txtContraseña.Text);
-
-            if (!resultado.Exitoso)
+            try
             {
-                MessageBox.Show(resultado.Mensaje, "Error de acceso",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (string.IsNullOrWhiteSpace(txtUsuario.Text))
+                {
+                    MessageBox.Show("Ingrese su nombre de usuario.", "Validación",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtContraseña.Text))
+                {
+                    MessageBox.Show("Ingrese su contraseña.", "Validación",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                ResultadoOperacion resultado = _usuarioService.Autenticar(
+                    txtUsuario.Text.Trim(),
+                    txtContraseña.Text);
+
+                if (!resultado.Exitoso)
+                {
+                    MessageBox.Show(resultado.Mensaje, "Error de acceso",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // Obtener el ID del usuario desde el resultado
+                dynamic datos = resultado.Datos;
+                int usuarioId = datos.IdUsuario;
+
+                // Abrir MainForm con el ID del usuario
+                MainForm main = new MainForm(usuarioId);
+                main.Show();
+                this.Hide();
             }
-
-            AbrirMainForm(this);
-        }
-
-        private void AbrirMainForm(Form form)
-        {
-            MainForm main = new MainForm();
-            main.Show();
-            this.Hide();
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al iniciar sesión: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void txtUsuario_TextChanged(object sender, EventArgs e)
@@ -98,6 +114,11 @@ namespace GUI
         }
 
         private void txt1erNombre_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click(object sender, EventArgs e)
         {
 
         }
