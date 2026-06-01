@@ -107,7 +107,6 @@
             Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             Name = "AlertasForm";
             Text = "AlertasForm";
-            Load += AlertasForm_Load;
             ((System.ComponentModel.ISupportInitialize)gridLotesAVencer).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridProdStockAlMinimo).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridProdAgotados).EndInit();
