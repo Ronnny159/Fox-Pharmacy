@@ -28,36 +28,38 @@
         /// </summary>
         private void InitializeComponent()
         {
-            gridProductos = new System.Windows.Forms.DataGridView();
+            dgvProductos = new System.Windows.Forms.DataGridView();
             lblAgregarProductos = new System.Windows.Forms.Label();
-            textBox1 = new System.Windows.Forms.TextBox();
+            txtNombre = new System.Windows.Forms.TextBox();
             lblTablaProductos = new System.Windows.Forms.Label();
             label3 = new System.Windows.Forms.Label();
             label4 = new System.Windows.Forms.Label();
-            textBox2 = new System.Windows.Forms.TextBox();
-            label5 = new System.Windows.Forms.Label();
-            textBox3 = new System.Windows.Forms.TextBox();
+            txtDescripcion = new System.Windows.Forms.TextBox();
             label6 = new System.Windows.Forms.Label();
-            textBox4 = new System.Windows.Forms.TextBox();
+            txtStock = new System.Windows.Forms.TextBox();
             btnAgregarProducto = new System.Windows.Forms.Button();
             btnDetallesProducto = new System.Windows.Forms.Button();
             btnEliminarProductos = new System.Windows.Forms.Button();
-            lblBuscarPorId = new System.Windows.Forms.Label();
-            textBox5 = new System.Windows.Forms.TextBox();
+            txtDescuentoPersonalizado = new System.Windows.Forms.TextBox();
             btnBuscarPorCodigo = new System.Windows.Forms.Button();
             label1 = new System.Windows.Forms.Label();
-            textBox6 = new System.Windows.Forms.TextBox();
-            ((System.ComponentModel.ISupportInitialize)gridProductos).BeginInit();
+            txtCodigo = new System.Windows.Forms.TextBox();
+            label2 = new System.Windows.Forms.Label();
+            chkControlado = new System.Windows.Forms.RadioButton();
+            label7 = new System.Windows.Forms.Label();
+            chkDescuentoPersonalizado = new System.Windows.Forms.RadioButton();
+            lblCantidad = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
             SuspendLayout();
             // 
-            // gridProductos
+            // dgvProductos
             // 
-            gridProductos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridProductos.Location = new System.Drawing.Point(370, 58);
-            gridProductos.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            gridProductos.Name = "gridProductos";
-            gridProductos.Size = new System.Drawing.Size(476, 317);
-            gridProductos.TabIndex = 0;
+            dgvProductos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvProductos.Location = new System.Drawing.Point(370, 58);
+            dgvProductos.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            dgvProductos.Name = "dgvProductos";
+            dgvProductos.Size = new System.Drawing.Size(476, 317);
+            dgvProductos.TabIndex = 0;
             // 
             // lblAgregarProductos
             // 
@@ -70,14 +72,14 @@
             lblAgregarProductos.TabIndex = 1;
             lblAgregarProductos.Text = "Agregar Productos";
             // 
-            // textBox1
+            // txtNombre
             // 
-            textBox1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            textBox1.Location = new System.Drawing.Point(135, 114);
-            textBox1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new System.Drawing.Size(186, 25);
-            textBox1.TabIndex = 2;
+            txtNombre.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            txtNombre.Location = new System.Drawing.Point(135, 114);
+            txtNombre.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new System.Drawing.Size(186, 25);
+            txtNombre.TabIndex = 2;
             // 
             // lblTablaProductos
             // 
@@ -105,81 +107,63 @@
             // 
             label4.AutoSize = true;
             label4.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            label4.Location = new System.Drawing.Point(46, 157);
+            label4.Location = new System.Drawing.Point(46, 192);
             label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(67, 13);
             label4.TabIndex = 6;
-            label4.Text = "Laboratorio";
+            label4.Text = "Descripción";
             // 
-            // textBox2
+            // txtDescripcion
             // 
-            textBox2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            textBox2.Location = new System.Drawing.Point(135, 150);
-            textBox2.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new System.Drawing.Size(186, 25);
-            textBox2.TabIndex = 5;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            label5.Location = new System.Drawing.Point(46, 193);
-            label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label5.Name = "label5";
-            label5.Size = new System.Drawing.Size(64, 13);
-            label5.TabIndex = 8;
-            label5.Text = "Precio Base";
-            // 
-            // textBox3
-            // 
-            textBox3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            textBox3.Location = new System.Drawing.Point(135, 186);
-            textBox3.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new System.Drawing.Size(186, 25);
-            textBox3.TabIndex = 7;
+            txtDescripcion.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            txtDescripcion.Location = new System.Drawing.Point(135, 185);
+            txtDescripcion.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            txtDescripcion.Multiline = true;
+            txtDescripcion.Name = "txtDescripcion";
+            txtDescripcion.Size = new System.Drawing.Size(186, 70);
+            txtDescripcion.TabIndex = 5;
             // 
             // label6
             // 
             label6.AutoSize = true;
             label6.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            label6.Location = new System.Drawing.Point(46, 228);
+            label6.Location = new System.Drawing.Point(46, 156);
             label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new System.Drawing.Size(35, 13);
             label6.TabIndex = 10;
             label6.Text = "Stock";
             // 
-            // textBox4
+            // txtStock
             // 
-            textBox4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            textBox4.Location = new System.Drawing.Point(135, 222);
-            textBox4.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new System.Drawing.Size(186, 25);
-            textBox4.TabIndex = 9;
+            txtStock.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            txtStock.Location = new System.Drawing.Point(135, 150);
+            txtStock.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            txtStock.Name = "txtStock";
+            txtStock.Size = new System.Drawing.Size(186, 25);
+            txtStock.TabIndex = 9;
             // 
             // btnAgregarProducto
             // 
             btnAgregarProducto.FlatAppearance.BorderSize = 0;
             btnAgregarProducto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnAgregarProducto.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            btnAgregarProducto.Location = new System.Drawing.Point(169, 257);
+            btnAgregarProducto.Location = new System.Drawing.Point(120, 406);
             btnAgregarProducto.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             btnAgregarProducto.Name = "btnAgregarProducto";
             btnAgregarProducto.Size = new System.Drawing.Size(125, 30);
             btnAgregarProducto.TabIndex = 11;
             btnAgregarProducto.Text = "Agregar";
             btnAgregarProducto.UseVisualStyleBackColor = true;
+            btnAgregarProducto.Click += btnAgregarProducto_Click;
             // 
             // btnDetallesProducto
             // 
             btnDetallesProducto.FlatAppearance.BorderSize = 0;
             btnDetallesProducto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnDetallesProducto.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            btnDetallesProducto.Location = new System.Drawing.Point(449, 399);
+            btnDetallesProducto.Location = new System.Drawing.Point(373, 399);
             btnDetallesProducto.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             btnDetallesProducto.Name = "btnDetallesProducto";
             btnDetallesProducto.Size = new System.Drawing.Size(125, 45);
@@ -193,46 +177,37 @@
             btnEliminarProductos.FlatAppearance.BorderSize = 0;
             btnEliminarProductos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnEliminarProductos.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            btnEliminarProductos.Location = new System.Drawing.Point(656, 399);
+            btnEliminarProductos.Location = new System.Drawing.Point(721, 399);
             btnEliminarProductos.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             btnEliminarProductos.Name = "btnEliminarProductos";
             btnEliminarProductos.Size = new System.Drawing.Size(125, 45);
             btnEliminarProductos.TabIndex = 13;
             btnEliminarProductos.Text = "Eliminar";
             btnEliminarProductos.UseVisualStyleBackColor = true;
+            btnEliminarProductos.Click += btnEliminarProductos_Click;
             // 
-            // lblBuscarPorId
+            // txtDescuentoPersonalizado
             // 
-            lblBuscarPorId.AutoSize = true;
-            lblBuscarPorId.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            lblBuscarPorId.Location = new System.Drawing.Point(37, 355);
-            lblBuscarPorId.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            lblBuscarPorId.Name = "lblBuscarPorId";
-            lblBuscarPorId.Size = new System.Drawing.Size(117, 17);
-            lblBuscarPorId.TabIndex = 14;
-            lblBuscarPorId.Text = "Buscar Por Codigo";
-            // 
-            // textBox5
-            // 
-            textBox5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            textBox5.Location = new System.Drawing.Point(41, 399);
-            textBox5.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new System.Drawing.Size(186, 25);
-            textBox5.TabIndex = 15;
+            txtDescuentoPersonalizado.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            txtDescuentoPersonalizado.Location = new System.Drawing.Point(135, 330);
+            txtDescuentoPersonalizado.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            txtDescuentoPersonalizado.Name = "txtDescuentoPersonalizado";
+            txtDescuentoPersonalizado.Size = new System.Drawing.Size(186, 25);
+            txtDescuentoPersonalizado.TabIndex = 15;
             // 
             // btnBuscarPorCodigo
             // 
             btnBuscarPorCodigo.FlatAppearance.BorderSize = 0;
             btnBuscarPorCodigo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnBuscarPorCodigo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            btnBuscarPorCodigo.Location = new System.Drawing.Point(261, 397);
+            btnBuscarPorCodigo.Location = new System.Drawing.Point(547, 399);
             btnBuscarPorCodigo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             btnBuscarPorCodigo.Name = "btnBuscarPorCodigo";
-            btnBuscarPorCodigo.Size = new System.Drawing.Size(88, 27);
+            btnBuscarPorCodigo.Size = new System.Drawing.Size(125, 45);
             btnBuscarPorCodigo.TabIndex = 16;
             btnBuscarPorCodigo.Text = "Buscar";
             btnBuscarPorCodigo.UseVisualStyleBackColor = true;
+            btnBuscarPorCodigo.Click += btnBuscarPorCodigo_Click;
             // 
             // label1
             // 
@@ -245,14 +220,63 @@
             label1.TabIndex = 17;
             label1.Text = "Codigo";
             // 
-            // textBox6
+            // txtCodigo
             // 
-            textBox6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            textBox6.Location = new System.Drawing.Point(135, 78);
-            textBox6.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new System.Drawing.Size(186, 25);
-            textBox6.TabIndex = 18;
+            txtCodigo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            txtCodigo.Location = new System.Drawing.Point(135, 78);
+            txtCodigo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            txtCodigo.Name = "txtCodigo";
+            txtCodigo.Size = new System.Drawing.Size(186, 25);
+            txtCodigo.TabIndex = 18;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(50, 270);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(86, 15);
+            label2.TabIndex = 19;
+            label2.Text = "Es Controlado?";
+            // 
+            // chkControlado
+            // 
+            chkControlado.AutoSize = true;
+            chkControlado.Location = new System.Drawing.Point(211, 270);
+            chkControlado.Name = "chkControlado";
+            chkControlado.Size = new System.Drawing.Size(34, 19);
+            chkControlado.TabIndex = 20;
+            chkControlado.TabStop = true;
+            chkControlado.Text = "SI";
+            chkControlado.UseVisualStyleBackColor = true;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new System.Drawing.Point(50, 302);
+            label7.Name = "label7";
+            label7.Size = new System.Drawing.Size(233, 15);
+            label7.TabIndex = 21;
+            label7.Text = "Descuento por Proximidad de Vencimiento";
+            // 
+            // chkDescuentoPersonalizado
+            // 
+            chkDescuentoPersonalizado.AutoSize = true;
+            chkDescuentoPersonalizado.Location = new System.Drawing.Point(50, 333);
+            chkDescuentoPersonalizado.Name = "chkDescuentoPersonalizado";
+            chkDescuentoPersonalizado.Size = new System.Drawing.Size(63, 19);
+            chkDescuentoPersonalizado.TabIndex = 22;
+            chkDescuentoPersonalizado.TabStop = true;
+            chkDescuentoPersonalizado.Text = "Aplica?";
+            chkDescuentoPersonalizado.UseVisualStyleBackColor = true;
+            // 
+            // lblCantidad
+            // 
+            lblCantidad.AutoSize = true;
+            lblCantidad.Location = new System.Drawing.Point(753, 36);
+            lblCantidad.Name = "lblCantidad";
+            lblCantidad.Size = new System.Drawing.Size(10, 15);
+            lblCantidad.TabIndex = 23;
+            lblCantidad.Text = " ";
             // 
             // ProductosForm
             // 
@@ -260,29 +284,31 @@
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             BackColor = System.Drawing.SystemColors.ControlLightLight;
             ClientSize = new System.Drawing.Size(860, 470);
-            Controls.Add(textBox6);
+            Controls.Add(lblCantidad);
+            Controls.Add(chkDescuentoPersonalizado);
+            Controls.Add(label7);
+            Controls.Add(chkControlado);
+            Controls.Add(label2);
+            Controls.Add(txtCodigo);
             Controls.Add(label1);
             Controls.Add(btnBuscarPorCodigo);
-            Controls.Add(textBox5);
-            Controls.Add(lblBuscarPorId);
+            Controls.Add(txtDescuentoPersonalizado);
             Controls.Add(btnEliminarProductos);
             Controls.Add(btnDetallesProducto);
             Controls.Add(btnAgregarProducto);
             Controls.Add(label6);
-            Controls.Add(textBox4);
-            Controls.Add(label5);
-            Controls.Add(textBox3);
+            Controls.Add(txtStock);
             Controls.Add(label4);
-            Controls.Add(textBox2);
+            Controls.Add(txtDescripcion);
             Controls.Add(label3);
             Controls.Add(lblTablaProductos);
-            Controls.Add(textBox1);
+            Controls.Add(txtNombre);
             Controls.Add(lblAgregarProductos);
-            Controls.Add(gridProductos);
+            Controls.Add(dgvProductos);
             Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             Name = "ProductosForm";
             Text = "ProductosForm";
-            ((System.ComponentModel.ISupportInitialize)gridProductos).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvProductos).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -290,24 +316,26 @@
 
         #endregion
 
-        private System.Windows.Forms.DataGridView gridProductos;
+        private System.Windows.Forms.DataGridView dgvProductos;
         private System.Windows.Forms.Label lblAgregarProductos;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtNombre;
         private System.Windows.Forms.Label lblTablaProductos;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.TextBox txtDescripcion;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox txtStock;
         private System.Windows.Forms.Button btnAgregarProducto;
         private System.Windows.Forms.Button btnDetallesProducto;
         private System.Windows.Forms.Button btnEliminarProductos;
-        private System.Windows.Forms.Label lblBuscarPorId;
-        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.TextBox txtDescuentoPersonalizado;
         private System.Windows.Forms.Button btnBuscarPorCodigo;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.TextBox txtCodigo;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.RadioButton chkControlado;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.RadioButton chkDescuentoPersonalizado;
+        private System.Windows.Forms.Label lblCantidad;
     }
 }

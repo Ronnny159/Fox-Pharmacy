@@ -175,10 +175,13 @@ namespace GUI
         [SupportedOSPlatform("windows")]
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
-           
-            // Opción 1: Si tienes el usuarioId guardado en MainForm
-            var configForm = new ConfiguracionForm(_usuarioId);  // ← Usa el constructor directamente
-            configForm.ShowDialog();
+
+            // Opción 2: Crear con ActivatorUtilities (pasa el parámetro manualmente)
+
+            var configForm = new ConfiguracionForm(_usuarioId);
+
+            AbrirFormHijo(configForm, sender);
+
         }
         
 

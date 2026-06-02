@@ -45,7 +45,7 @@
             // 
             btnGenerarReporte.FlatAppearance.BorderSize = 0;
             btnGenerarReporte.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnGenerarReporte.Location = new System.Drawing.Point(169, 178);
+            btnGenerarReporte.Location = new System.Drawing.Point(136, 172);
             btnGenerarReporte.Name = "btnGenerarReporte";
             btnGenerarReporte.Size = new System.Drawing.Size(121, 33);
             btnGenerarReporte.TabIndex = 17;
@@ -55,21 +55,21 @@
             // gridReporte
             // 
             gridReporte.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridReporte.Location = new System.Drawing.Point(433, 65);
+            gridReporte.Location = new System.Drawing.Point(400, 59);
             gridReporte.Name = "gridReporte";
             gridReporte.Size = new System.Drawing.Size(426, 390);
             gridReporte.TabIndex = 16;
             // 
             // txtFechaFinal
             // 
-            txtFechaFinal.Location = new System.Drawing.Point(280, 126);
+            txtFechaFinal.Location = new System.Drawing.Point(247, 120);
             txtFechaFinal.Name = "txtFechaFinal";
             txtFechaFinal.Size = new System.Drawing.Size(115, 23);
             txtFechaFinal.TabIndex = 15;
             // 
             // txtFechaInicio
             // 
-            txtFechaInicio.Location = new System.Drawing.Point(99, 126);
+            txtFechaInicio.Location = new System.Drawing.Point(66, 120);
             txtFechaInicio.Name = "txtFechaInicio";
             txtFechaInicio.Size = new System.Drawing.Size(115, 23);
             txtFechaInicio.TabIndex = 14;
@@ -77,7 +77,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new System.Drawing.Point(236, 129);
+            label4.Location = new System.Drawing.Point(203, 123);
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(40, 15);
             label4.TabIndex = 13;
@@ -86,7 +86,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new System.Drawing.Point(55, 129);
+            label3.Location = new System.Drawing.Point(22, 123);
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(42, 15);
             label3.TabIndex = 12;
@@ -96,7 +96,7 @@
             // 
             lblReportesTitulo.AutoSize = true;
             lblReportesTitulo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            lblReportesTitulo.Location = new System.Drawing.Point(55, 28);
+            lblReportesTitulo.Location = new System.Drawing.Point(22, 22);
             lblReportesTitulo.Name = "lblReportesTitulo";
             lblReportesTitulo.Size = new System.Drawing.Size(106, 17);
             lblReportesTitulo.TabIndex = 11;
@@ -105,7 +105,7 @@
             // cboxTipoReporte
             // 
             cboxTipoReporte.FormattingEnabled = true;
-            cboxTipoReporte.Location = new System.Drawing.Point(169, 81);
+            cboxTipoReporte.Location = new System.Drawing.Point(136, 75);
             cboxTipoReporte.Name = "cboxTipoReporte";
             cboxTipoReporte.Size = new System.Drawing.Size(164, 23);
             cboxTipoReporte.TabIndex = 10;
@@ -113,7 +113,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new System.Drawing.Point(71, 84);
+            label1.Location = new System.Drawing.Point(38, 78);
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(90, 15);
             label1.TabIndex = 9;
@@ -123,7 +123,7 @@
             // 
             lblReporte.AutoSize = true;
             lblReporte.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            lblReporte.Location = new System.Drawing.Point(433, 30);
+            lblReporte.Location = new System.Drawing.Point(400, 24);
             lblReporte.Name = "lblReporte";
             lblReporte.Size = new System.Drawing.Size(55, 17);
             lblReporte.TabIndex = 18;

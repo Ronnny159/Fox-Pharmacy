@@ -37,7 +37,7 @@ internal static class Program
         servicios.AddTransient < UsuariosForm > ();
         servicios.AddTransient < ReportesForm > ();
         servicios.AddTransient < AlertasForm > ();
-        servicios.AddTransient < ConfiguracionForm > ();
+        //servicios.AddTransient < ConfiguracionForm > ();
 
         ServiceProvider = servicios.BuildServiceProvider();
 

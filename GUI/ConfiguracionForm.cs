@@ -56,9 +56,12 @@ namespace GUI
                     btn.FlatAppearance.BorderColor = Colores.ColorSecundario;
                 }
             }
-            // Aqui asignale a cada cosa que le vayas a cambiar el color, el color que quieras, por ejemplo:
-            // lable5.ForeColor = Colores.ColorPrimario;
-            //
+            
+            lblTablaConfig.ForeColor = Colores.ColorPrimario;
+            lblTituloConfig.ForeColor = Colores.ColorPrimario;
+            btnGuardarCambios.BackColor = Colores.ColorSecundario;
+            btnRestaurarCambios.BackColor = Colores.ColorSecundario;
+
         }
 
         [SupportedOSPlatform("windows")]
@@ -106,10 +109,10 @@ namespace GUI
                 decimal descuento = _parametroService.ObtenerPorcentajeDescuentoVencimiento();
                 int dias = _parametroService.ObtenerDiasVentanaCritica();
 
-                lblDescuentoActual.Text = $"Descuento actual: {(descuento * 100):F0}%";
+                //lblDescuentoActual.Text = $"Descuento actual: {(descuento * 100):F0}%";
                 nudDescuento.Value = (int)(descuento * 100);
 
-                lblDiasActual.Text = $"Días ventana crítica actual: {dias} días";
+                //lblDiasActual.Text = $"Días ventana crítica actual: {dias} días";
                 nudDias.Value = dias;
             }
             catch (Exception ex)

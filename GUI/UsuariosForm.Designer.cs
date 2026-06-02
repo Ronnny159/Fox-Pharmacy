@@ -58,7 +58,7 @@
             // 
             lblRegistrarUsuario.AutoSize = true;
             lblRegistrarUsuario.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            lblRegistrarUsuario.Location = new System.Drawing.Point(50, 34);
+            lblRegistrarUsuario.Location = new System.Drawing.Point(30, 22);
             lblRegistrarUsuario.Name = "lblRegistrarUsuario";
             lblRegistrarUsuario.Size = new System.Drawing.Size(110, 17);
             lblRegistrarUsuario.TabIndex = 0;
@@ -67,7 +67,7 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new System.Drawing.Point(419, 68);
+            dataGridView1.Location = new System.Drawing.Point(399, 56);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new System.Drawing.Size(420, 335);
             dataGridView1.TabIndex = 1;
@@ -76,7 +76,7 @@
             // 
             lblTablaUsuarios.AutoSize = true;
             lblTablaUsuarios.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            lblTablaUsuarios.Location = new System.Drawing.Point(419, 34);
+            lblTablaUsuarios.Location = new System.Drawing.Point(399, 22);
             lblTablaUsuarios.Name = "lblTablaUsuarios";
             lblTablaUsuarios.Size = new System.Drawing.Size(59, 17);
             lblTablaUsuarios.TabIndex = 2;
@@ -85,7 +85,7 @@
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new System.Drawing.Point(50, 299);
+            label9.Location = new System.Drawing.Point(30, 287);
             label9.Name = "label9";
             label9.Size = new System.Drawing.Size(67, 15);
             label9.TabIndex = 35;
@@ -94,7 +94,7 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new System.Drawing.Point(50, 186);
+            label8.Location = new System.Drawing.Point(30, 174);
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(47, 15);
             label8.TabIndex = 34;
@@ -103,7 +103,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new System.Drawing.Point(50, 243);
+            label7.Location = new System.Drawing.Point(30, 231);
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(103, 15);
             label7.TabIndex = 33;
@@ -112,7 +112,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new System.Drawing.Point(222, 123);
+            label6.Location = new System.Drawing.Point(202, 111);
             label6.Name = "label6";
             label6.Size = new System.Drawing.Size(101, 15);
             label6.TabIndex = 32;
@@ -121,7 +121,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new System.Drawing.Point(50, 125);
+            label5.Location = new System.Drawing.Point(30, 113);
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(89, 15);
             label5.TabIndex = 31;
@@ -130,7 +130,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new System.Drawing.Point(222, 64);
+            label3.Location = new System.Drawing.Point(202, 52);
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(101, 15);
             label3.TabIndex = 30;
@@ -139,7 +139,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new System.Drawing.Point(50, 64);
+            label4.Location = new System.Drawing.Point(30, 52);
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(89, 15);
             label4.TabIndex = 29;
@@ -147,49 +147,49 @@
             // 
             // txtContraseña
             // 
-            txtContraseña.Location = new System.Drawing.Point(50, 323);
+            txtContraseña.Location = new System.Drawing.Point(30, 311);
             txtContraseña.Name = "txtContraseña";
             txtContraseña.Size = new System.Drawing.Size(293, 23);
             txtContraseña.TabIndex = 28;
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new System.Drawing.Point(50, 209);
+            txtUsuario.Location = new System.Drawing.Point(30, 197);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new System.Drawing.Size(293, 23);
             txtUsuario.TabIndex = 27;
             // 
             // txtNDocumento
             // 
-            txtNDocumento.Location = new System.Drawing.Point(50, 266);
+            txtNDocumento.Location = new System.Drawing.Point(30, 254);
             txtNDocumento.Name = "txtNDocumento";
             txtNDocumento.Size = new System.Drawing.Size(293, 23);
             txtNDocumento.TabIndex = 26;
             // 
             // txt2doApellido
             // 
-            txt2doApellido.Location = new System.Drawing.Point(222, 150);
+            txt2doApellido.Location = new System.Drawing.Point(202, 138);
             txt2doApellido.Name = "txt2doApellido";
             txt2doApellido.Size = new System.Drawing.Size(121, 23);
             txt2doApellido.TabIndex = 25;
             // 
             // txt1erApellido
             // 
-            txt1erApellido.Location = new System.Drawing.Point(50, 150);
+            txt1erApellido.Location = new System.Drawing.Point(30, 138);
             txt1erApellido.Name = "txt1erApellido";
             txt1erApellido.Size = new System.Drawing.Size(121, 23);
             txt1erApellido.TabIndex = 24;
             // 
             // txt2doNombre
             // 
-            txt2doNombre.Location = new System.Drawing.Point(222, 88);
+            txt2doNombre.Location = new System.Drawing.Point(202, 76);
             txt2doNombre.Name = "txt2doNombre";
             txt2doNombre.Size = new System.Drawing.Size(121, 23);
             txt2doNombre.TabIndex = 23;
             // 
             // txt1erNombre
             // 
-            txt1erNombre.Location = new System.Drawing.Point(50, 89);
+            txt1erNombre.Location = new System.Drawing.Point(30, 77);
             txt1erNombre.Name = "txt1erNombre";
             txt1erNombre.Size = new System.Drawing.Size(121, 23);
             txt1erNombre.TabIndex = 22;
@@ -198,7 +198,7 @@
             // 
             btnRegistrarUsuario.FlatAppearance.BorderSize = 0;
             btnRegistrarUsuario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnRegistrarUsuario.Location = new System.Drawing.Point(136, 425);
+            btnRegistrarUsuario.Location = new System.Drawing.Point(116, 413);
             btnRegistrarUsuario.Name = "btnRegistrarUsuario";
             btnRegistrarUsuario.Size = new System.Drawing.Size(125, 33);
             btnRegistrarUsuario.TabIndex = 36;
@@ -208,7 +208,7 @@
             // label10
             // 
             label10.AutoSize = true;
-            label10.Location = new System.Drawing.Point(50, 357);
+            label10.Location = new System.Drawing.Point(30, 345);
             label10.Name = "label10";
             label10.Size = new System.Drawing.Size(24, 15);
             label10.TabIndex = 37;
@@ -217,7 +217,7 @@
             // cboxRoles
             // 
             cboxRoles.FormattingEnabled = true;
-            cboxRoles.Location = new System.Drawing.Point(50, 380);
+            cboxRoles.Location = new System.Drawing.Point(30, 368);
             cboxRoles.Name = "cboxRoles";
             cboxRoles.Size = new System.Drawing.Size(293, 23);
             cboxRoles.TabIndex = 38;
@@ -226,7 +226,7 @@
             // 
             btnEditarUsuario.FlatAppearance.BorderSize = 0;
             btnEditarUsuario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnEditarUsuario.Location = new System.Drawing.Point(419, 425);
+            btnEditarUsuario.Location = new System.Drawing.Point(399, 413);
             btnEditarUsuario.Name = "btnEditarUsuario";
             btnEditarUsuario.Size = new System.Drawing.Size(128, 33);
             btnEditarUsuario.TabIndex = 39;
@@ -237,7 +237,7 @@
             // 
             btnActivarUsuario.FlatAppearance.BorderSize = 0;
             btnActivarUsuario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnActivarUsuario.Location = new System.Drawing.Point(566, 425);
+            btnActivarUsuario.Location = new System.Drawing.Point(546, 413);
             btnActivarUsuario.Name = "btnActivarUsuario";
             btnActivarUsuario.Size = new System.Drawing.Size(128, 33);
             btnActivarUsuario.TabIndex = 40;
@@ -248,7 +248,7 @@
             // 
             btnResetearContraseña.FlatAppearance.BorderSize = 0;
             btnResetearContraseña.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnResetearContraseña.Location = new System.Drawing.Point(711, 425);
+            btnResetearContraseña.Location = new System.Drawing.Point(691, 413);
             btnResetearContraseña.Name = "btnResetearContraseña";
             btnResetearContraseña.Size = new System.Drawing.Size(128, 33);
             btnResetearContraseña.TabIndex = 41;

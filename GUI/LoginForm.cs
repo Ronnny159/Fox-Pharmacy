@@ -50,15 +50,6 @@ namespace GUI
             txtContraseña.UseSystemPasswordChar = true;
         }
 
-        private void btnRegistrarse_Click(object sender, EventArgs e)
-        {
-            // Funcionalidad pendiente
-        }
-
-        private void btnIniciarSesion_Click(object sender, EventArgs e)
-        {
-            // Funcionalidad pendiente
-        }
 
         private void btnEntrar_Click(object sender, EventArgs e)
         {

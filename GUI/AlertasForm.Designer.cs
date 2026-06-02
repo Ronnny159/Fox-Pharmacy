@@ -42,16 +42,16 @@
             // gridLotesAVencer
             // 
             gridLotesAVencer.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridLotesAVencer.Location = new System.Drawing.Point(56, 66);
+            gridLotesAVencer.Location = new System.Drawing.Point(38, 55);
             gridLotesAVencer.Name = "gridLotesAVencer";
-            gridLotesAVencer.Size = new System.Drawing.Size(228, 421);
+            gridLotesAVencer.Size = new System.Drawing.Size(228, 382);
             gridLotesAVencer.TabIndex = 0;
             // 
             // lblLotesAVencer
             // 
             lblLotesAVencer.AutoSize = true;
             lblLotesAVencer.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            lblLotesAVencer.Location = new System.Drawing.Point(56, 34);
+            lblLotesAVencer.Location = new System.Drawing.Point(38, 23);
             lblLotesAVencer.Name = "lblLotesAVencer";
             lblLotesAVencer.Size = new System.Drawing.Size(151, 17);
             lblLotesAVencer.TabIndex = 1;
@@ -61,7 +61,7 @@
             // 
             lblProductosAlMinimo.AutoSize = true;
             lblProductosAlMinimo.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            lblProductosAlMinimo.Location = new System.Drawing.Point(352, 33);
+            lblProductosAlMinimo.Location = new System.Drawing.Point(328, 22);
             lblProductosAlMinimo.Name = "lblProductosAlMinimo";
             lblProductosAlMinimo.Size = new System.Drawing.Size(189, 17);
             lblProductosAlMinimo.TabIndex = 3;
@@ -70,16 +70,16 @@
             // gridProdStockAlMinimo
             // 
             gridProdStockAlMinimo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridProdStockAlMinimo.Location = new System.Drawing.Point(352, 65);
+            gridProdStockAlMinimo.Location = new System.Drawing.Point(328, 54);
             gridProdStockAlMinimo.Name = "gridProdStockAlMinimo";
-            gridProdStockAlMinimo.Size = new System.Drawing.Size(228, 421);
+            gridProdStockAlMinimo.Size = new System.Drawing.Size(228, 382);
             gridProdStockAlMinimo.TabIndex = 2;
             // 
             // lblProductosAgotados
             // 
             lblProductosAgotados.AutoSize = true;
             lblProductosAgotados.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            lblProductosAgotados.Location = new System.Drawing.Point(650, 34);
+            lblProductosAgotados.Location = new System.Drawing.Point(620, 23);
             lblProductosAgotados.Name = "lblProductosAgotados";
             lblProductosAgotados.Size = new System.Drawing.Size(128, 17);
             lblProductosAgotados.TabIndex = 5;
@@ -88,9 +88,9 @@
             // gridProdAgotados
             // 
             gridProdAgotados.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridProdAgotados.Location = new System.Drawing.Point(650, 66);
+            gridProdAgotados.Location = new System.Drawing.Point(620, 55);
             gridProdAgotados.Name = "gridProdAgotados";
-            gridProdAgotados.Size = new System.Drawing.Size(228, 421);
+            gridProdAgotados.Size = new System.Drawing.Size(228, 382);
             gridProdAgotados.TabIndex = 4;
             // 
             // AlertasForm

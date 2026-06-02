@@ -37,10 +37,10 @@
             label5 = new System.Windows.Forms.Label();
             label6 = new System.Windows.Forms.Label();
             txtMotivo = new System.Windows.Forms.TextBox();
-            label7 = new System.Windows.Forms.Label();
+            lblTituloConfig = new System.Windows.Forms.Label();
             btnGuardarCambios = new System.Windows.Forms.Button();
             btnRestaurarCambios = new System.Windows.Forms.Button();
-            label8 = new System.Windows.Forms.Label();
+            lblTablaConfig = new System.Windows.Forms.Label();
             nudDescuento = new System.Windows.Forms.NumericUpDown();
             nudDias = new System.Windows.Forms.NumericUpDown();
             dgvHistorial = new System.Windows.Forms.DataGridView();
@@ -50,27 +50,24 @@
             motivoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             idUsuarioDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             historialParametroBindingSource = new System.Windows.Forms.BindingSource(components);
-            lblDescuentoActual = new System.Windows.Forms.Label();
-            lblDiasActual = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)nudDescuento).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudDias).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvHistorial).BeginInit();
             ((System.ComponentModel.ISupportInitialize)historialParametroBindingSource).BeginInit();
             SuspendLayout();
-    
             // 
             // label1
             // 
-            label1.Location = new System.Drawing.Point(21, 52);
+            label1.Location = new System.Drawing.Point(21, 55);
             label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(470, 36);
+            label1.Size = new System.Drawing.Size(226, 36);
             label1.TabIndex = 0;
             label1.Text = "Descuento por Vencimiento Actual:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new System.Drawing.Point(31, 75);
+            label2.Location = new System.Drawing.Point(31, 78);
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(74, 15);
             label2.TabIndex = 1;
@@ -79,7 +76,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new System.Drawing.Point(31, 125);
+            label3.Location = new System.Drawing.Point(31, 128);
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(74, 15);
             label3.TabIndex = 3;
@@ -87,9 +84,9 @@
             // 
             // label4
             // 
-            label4.Location = new System.Drawing.Point(21, 102);
+            label4.Location = new System.Drawing.Point(21, 108);
             label4.Name = "label4";
-            label4.Size = new System.Drawing.Size(470, 36);
+            label4.Size = new System.Drawing.Size(226, 36);
             label4.TabIndex = 2;
             label4.Text = "Días Ventana Crítica Actual:";
             // 
@@ -104,7 +101,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new System.Drawing.Point(21, 155);
+            label6.Location = new System.Drawing.Point(21, 164);
             label6.Name = "label6";
             label6.Size = new System.Drawing.Size(179, 15);
             label6.TabIndex = 5;
@@ -112,25 +109,27 @@
             // 
             // txtMotivo
             // 
-            txtMotivo.Location = new System.Drawing.Point(21, 189);
+            txtMotivo.Location = new System.Drawing.Point(21, 198);
             txtMotivo.Multiline = true;
             txtMotivo.Name = "txtMotivo";
             txtMotivo.Size = new System.Drawing.Size(226, 122);
             txtMotivo.TabIndex = 6;
             // 
-            // label7
+            // lblTituloConfig
             // 
-            label7.AutoSize = true;
-            label7.Font = new System.Drawing.Font("Segoe UI", 12F);
-            label7.Location = new System.Drawing.Point(22, 27);
-            label7.Name = "label7";
-            label7.Size = new System.Drawing.Size(188, 21);
-            label7.TabIndex = 7;
-            label7.Text = " CAMBIAR PARÁMETROS ";
+            lblTituloConfig.AutoSize = true;
+            lblTituloConfig.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            lblTituloConfig.Location = new System.Drawing.Point(22, 24);
+            lblTituloConfig.Name = "lblTituloConfig";
+            lblTituloConfig.Size = new System.Drawing.Size(128, 17);
+            lblTituloConfig.TabIndex = 7;
+            lblTituloConfig.Text = "Cambiar Parámetros";
             // 
             // btnGuardarCambios
             // 
-            btnGuardarCambios.Location = new System.Drawing.Point(214, 341);
+            btnGuardarCambios.FlatAppearance.BorderSize = 0;
+            btnGuardarCambios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnGuardarCambios.Location = new System.Drawing.Point(214, 347);
             btnGuardarCambios.Name = "btnGuardarCambios";
             btnGuardarCambios.Size = new System.Drawing.Size(136, 49);
             btnGuardarCambios.TabIndex = 8;
@@ -140,7 +139,9 @@
             // 
             // btnRestaurarCambios
             // 
-            btnRestaurarCambios.Location = new System.Drawing.Point(428, 341);
+            btnRestaurarCambios.FlatAppearance.BorderSize = 0;
+            btnRestaurarCambios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnRestaurarCambios.Location = new System.Drawing.Point(428, 347);
             btnRestaurarCambios.Name = "btnRestaurarCambios";
             btnRestaurarCambios.Size = new System.Drawing.Size(136, 49);
             btnRestaurarCambios.TabIndex = 9;
@@ -148,19 +149,19 @@
             btnRestaurarCambios.UseVisualStyleBackColor = true;
             btnRestaurarCambios.Click += btnRestaurarCambios_Click;
             // 
-            // label8
+            // lblTablaConfig
             // 
-            label8.AutoSize = true;
-            label8.Font = new System.Drawing.Font("Segoe UI", 12F);
-            label8.Location = new System.Drawing.Point(428, 27);
-            label8.Name = "label8";
-            label8.Size = new System.Drawing.Size(188, 21);
-            label8.TabIndex = 10;
-            label8.Text = " HISTORIAL DE CAMBIOS ";
+            lblTablaConfig.AutoSize = true;
+            lblTablaConfig.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            lblTablaConfig.Location = new System.Drawing.Point(457, 24);
+            lblTablaConfig.Name = "lblTablaConfig";
+            lblTablaConfig.Size = new System.Drawing.Size(130, 17);
+            lblTablaConfig.TabIndex = 10;
+            lblTablaConfig.Text = "Historial de Cambios";
             // 
             // nudDescuento
             // 
-            nudDescuento.Location = new System.Drawing.Point(111, 76);
+            nudDescuento.Location = new System.Drawing.Point(111, 79);
             nudDescuento.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudDescuento.Name = "nudDescuento";
             nudDescuento.Size = new System.Drawing.Size(120, 23);
@@ -169,7 +170,7 @@
             // 
             // nudDias
             // 
-            nudDias.Location = new System.Drawing.Point(111, 129);
+            nudDias.Location = new System.Drawing.Point(111, 131);
             nudDias.Maximum = new decimal(new int[] { 90, 0, 0, 0 });
             nudDias.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudDias.Name = "nudDias";
@@ -184,10 +185,10 @@
             dgvHistorial.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvHistorial.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { fechaCreacionDataGridViewTextBoxColumn, valorAnteriorDataGridViewTextBoxColumn, valorNuevoDataGridViewTextBoxColumn, motivoDataGridViewTextBoxColumn, idUsuarioDataGridViewTextBoxColumn });
             dgvHistorial.DataSource = historialParametroBindingSource;
-            dgvHistorial.Location = new System.Drawing.Point(251, 52);
+            dgvHistorial.Location = new System.Drawing.Point(282, 52);
             dgvHistorial.Name = "dgvHistorial";
             dgvHistorial.ReadOnly = true;
-            dgvHistorial.Size = new System.Drawing.Size(537, 259);
+            dgvHistorial.Size = new System.Drawing.Size(535, 268);
             dgvHistorial.TabIndex = 13;
             // 
             // fechaCreacionDataGridViewTextBoxColumn
@@ -229,38 +230,18 @@
             // 
             historialParametroBindingSource.DataSource = typeof(Entity.HistorialParametro);
             // 
-            // lblDescuentoActual
-            // 
-            lblDescuentoActual.AutoSize = true;
-            lblDescuentoActual.Location = new System.Drawing.Point(214, 52);
-            lblDescuentoActual.Name = "lblDescuentoActual";
-            lblDescuentoActual.Size = new System.Drawing.Size(38, 15);
-            lblDescuentoActual.TabIndex = 14;
-            lblDescuentoActual.Text = "label9";
-            // 
-            // lblDiasActual
-            // 
-            lblDiasActual.AutoSize = true;
-            lblDiasActual.Location = new System.Drawing.Point(172, 102);
-            lblDiasActual.Name = "lblDiasActual";
-            lblDiasActual.Size = new System.Drawing.Size(38, 15);
-            lblDiasActual.TabIndex = 15;
-            lblDiasActual.Text = "label9";
-            // 
             // ConfiguracionForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(800, 412);
-            Controls.Add(lblDiasActual);
-            Controls.Add(lblDescuentoActual);
+            ClientSize = new System.Drawing.Size(828, 412);
             Controls.Add(dgvHistorial);
             Controls.Add(nudDias);
             Controls.Add(nudDescuento);
-            Controls.Add(label8);
+            Controls.Add(lblTablaConfig);
             Controls.Add(btnRestaurarCambios);
             Controls.Add(btnGuardarCambios);
-            Controls.Add(label7);
+            Controls.Add(lblTituloConfig);
             Controls.Add(txtMotivo);
             Controls.Add(label6);
             Controls.Add(label5);
@@ -287,8 +268,8 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label lblTituloConfig;
+        private System.Windows.Forms.Label lblTablaConfig;
         private System.Windows.Forms.TextBox txtMotivo;
         private System.Windows.Forms.Button btnGuardarCambios;
         private System.Windows.Forms.Button btnRestaurarCambios;
@@ -301,7 +282,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn valorNuevoDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn motivoDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn idUsuarioDataGridViewTextBoxColumn;
-        private System.Windows.Forms.Label lblDescuentoActual;
-        private System.Windows.Forms.Label lblDiasActual;
     }
 }
