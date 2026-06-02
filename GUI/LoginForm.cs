@@ -81,7 +81,7 @@ namespace GUI
 
                 // Autenticar mediante el servicio inyectado
                 var resultado = _usuarioService.Autenticar(
-                    txtUsuario.Text.Trim(),
+                    txtUsuario.Text,
                     txtContraseña.Text);
 
                 if (!resultado.Exitoso)
@@ -91,9 +91,17 @@ namespace GUI
                     return;
                 }
 
-                // Extraer datos del usuario autenticado
-                dynamic datos = resultado.Datos;
-                int usuarioId = datos.IdUsuario;
+                var datos = resultado.Datos;
+
+                var propiedad = datos.GetType().GetProperty("IdUsuario");
+
+                if (propiedad == null)
+                {
+                    MessageBox.Show("No se encontró IdUsuario");
+                    return;
+                }
+
+                int usuarioId = (int)propiedad.GetValue(datos);
 
                 // Crear nuevo scope para resolver MainForm (evita dispose del scope actual)
                 var mainForm = Program.ServiceProvider

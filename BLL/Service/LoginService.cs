@@ -24,8 +24,8 @@ public class LoginService : ILoginService
             if(string.IsNullOrWhiteSpace(contrasena) || contrasena.Length < 6)
                 return ResultadoOperacion.Fallo("La contraseña debe tener al menos 6 caracteres.");
             
-            string hashContrasena = CalcularHashSHA256(contrasena);
-            var usuario = _usuarioDAO.ObtenerPorCredenciales(nombreUsuario.Trim().ToLower(), hashContrasena);
+            //string hashContrasena = CalcularHashSHA256(contrasena);
+            var usuario = _usuarioDAO.ObtenerPorCredenciales(nombreUsuario, contrasena);
             if (usuario == null)
                 return ResultadoOperacion.Fallo("Nombre de usuario o contraseña incorrectos.");
         

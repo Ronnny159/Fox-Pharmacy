@@ -176,7 +176,6 @@ namespace GUI
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
             var configForm = _serviceProvider.GetRequiredService < ConfiguracionForm > ();
-            configForm.SetUsuarioId(_usuarioId);
             configForm.ShowDialog();
         }
 

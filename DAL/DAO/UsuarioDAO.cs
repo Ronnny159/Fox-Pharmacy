@@ -9,14 +9,14 @@ public class UsuarioDAO : BaseDAO, IUsuarioDAO
 {
     public UsuarioDAO(IOracleConnectionFactory conexionFactory) : base(conexionFactory) { }
 
-    public Usuario? ObtenerPorCredenciales(string nombreUsuario, string hashContrasena)
+    public Usuario? ObtenerPorCredenciales(string nombreUsuario, string contrasena)
     {
         Usuario? resultado = null;
         EjecutarCursor("PKG_PHARMASMART_CONFIG.OBTENER_USUARIO_POR_CREDENCIALES",
             cmd =>
             {
                 cmd.Parameters.Add("p_nombre", OracleDbType.Varchar2).Value = nombreUsuario;
-                cmd.Parameters.Add("p_hash", OracleDbType.Varchar2).Value = hashContrasena;
+                cmd.Parameters.Add("p_hash", OracleDbType.Varchar2).Value = contrasena;
             },
             reader => { if (reader.Read()) resultado = MapearUsuario(reader); });
         return resultado;

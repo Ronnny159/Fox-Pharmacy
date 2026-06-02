@@ -17,12 +17,8 @@ public class OracleConnectionManager : IOracleConnectionFactory
     /// </summary>
     private OracleConnectionManager()
     {
-        _cadenaConexion = ConfigurationManager.ConnectionStrings["OracleConnection"].ConnectionString;
-
-        if (string.IsNullOrEmpty(_cadenaConexion))
-        {
-            throw new Exception("No se encontró la cadena de conexión 'OracleConnection' en App.config");
-        }
+        _cadenaConexion =
+            "User Id=PHARMA_USER;Password=Pharma123;Data Source=localhost:1521/XEPDB1;";
     }
 
     /// <summary>
@@ -33,6 +29,8 @@ public class OracleConnectionManager : IOracleConnectionFactory
     /// <summary>
     /// Crea una nueva conexión abierta a Oracle.
     /// </summary>
+    /// 
+
     public OracleConnection CrearConexion()
     {
         var conexion = new OracleConnection(_cadenaConexion);

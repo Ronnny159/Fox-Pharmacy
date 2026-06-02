@@ -57,11 +57,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvHistorial).BeginInit();
             ((System.ComponentModel.ISupportInitialize)historialParametroBindingSource).BeginInit();
             SuspendLayout();
-            // 
-            // oracleCommand1
-            // 
-            oracleCommand1.RowsToFetchPerRoundTrip = 0L;
-            oracleCommand1.Transaction = null;
+    
             // 
             // label1
             // 
