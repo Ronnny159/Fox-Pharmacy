@@ -1,5 +1,4 @@
 ﻿using System;
-using GUI;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace GUI
 {
@@ -19,19 +19,27 @@ namespace GUI
         private Random random;
         private int tempIndex;
         private Form activeForm;
-        private int _usuarioId; 
+        private int _usuarioId;
+        private readonly IServiceProvider _serviceProvider;
 
         [SupportedOSPlatform("windows")]
-        public MainForm(int usuarioId)
+        public MainForm(IServiceProvider serviceProvider)
         {
             InitializeComponent();
+            _serviceProvider = serviceProvider;
             random = new Random();
             btnCerrarFormHijo.Visible = false;
             this.Text = string.Empty;
             this.ControlBox = false;
             this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
+        }
+
+        // Método llamado después del login exitoso para establecer el ID
+        public void SetUsuarioId(int usuarioId)
+        {
             _usuarioId = usuarioId;
         }
+
         //Metodos y dlls
         [DllImport("user32.dll", EntryPoint = "ReleaseCapture")]
         private extern static void ReleaseCapture();
@@ -44,7 +52,7 @@ namespace GUI
             int index = random.Next(Colores.ListaColores.Count);
             while (tempIndex == index)
             {
-               index = random.Next(Colores.ListaColores.Count);
+                index = random.Next(Colores.ListaColores.Count);
             }
             tempIndex = index;
             string color = Colores.ListaColores[index];
@@ -91,7 +99,7 @@ namespace GUI
         [SupportedOSPlatform("windows")]
         private void AbrirFormHijo(Form childForm, object senderBtn)
         {
-            if(activeForm != null)
+            if (activeForm != null)
             {
                 activeForm.Close();
             }
@@ -123,75 +131,89 @@ namespace GUI
         [SupportedOSPlatform("windows")]
         private void btnProductos_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.ProductosForm(), sender);
+            AbrirFormHijo(_serviceProvider.GetRequiredService<ProductosForm>(), sender);
         }
+
         [SupportedOSPlatform("windows")]
         private void btnInventario_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.InventarioForm(), sender);
+            AbrirFormHijo(_serviceProvider.GetRequiredService < InventarioForm > (), sender);
         }
+
         [SupportedOSPlatform("windows6.1")]
         private void btnClientes_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.ClientesForm(), sender);
+            AbrirFormHijo(_serviceProvider.GetRequiredService < ClientesForm > (), sender);
         }
+
         [SupportedOSPlatform("windows")]
         private void btnVentas_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.VentasForm(), sender);
+            AbrirFormHijo(_serviceProvider.GetRequiredService<VentasForm>(), sender);
         }
+
         [SupportedOSPlatform("windows")]
         private void btnUsuarios_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.UsuariosForm(), sender);
+            var usuariosForm = _serviceProvider.GetRequiredService < UsuariosForm > ();
+            // UsuariosForm requiere IUsuarioService e idAdministrador - el DI lo resuelve
+            AbrirFormHijo(usuariosForm, sender);
         }
+
         [SupportedOSPlatform("windows")]
         private void btnReportes_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.ReportesForm(), sender);
+            AbrirFormHijo(_serviceProvider.GetRequiredService < ReportesForm > (), sender);
         }
+
         [SupportedOSPlatform("windows")]
         private void btnAlertas_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(new GUI.AlertasForm(), sender);
+            AbrirFormHijo(_serviceProvider.GetRequiredService < AlertasForm > (), sender);
         }
+
         [SupportedOSPlatform("windows")]
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
-            ConfiguracionForm config = new ConfiguracionForm(_usuarioId);  // ← Pasar el ID
-            config.ShowDialog();
+            var configForm = _serviceProvider.GetRequiredService < ConfiguracionForm > ();
+            configForm.SetUsuarioId(_usuarioId);
+            configForm.ShowDialog();
         }
+
         [SupportedOSPlatform("windows")]
         private void btnCerrarFormHijo_Click(object sender, EventArgs e)
         {
-            if(activeForm!=null)
+            if (activeForm != null)
                 activeForm.Close();
             Reset();
         }
+
         [SupportedOSPlatform("windows")]
         private void panelTitulo_MouseDown(object sender, MouseEventArgs e)
         {
             ReleaseCapture();
             SendMessage(this.Handle, 0x112, 0xf012, 0);
         }
+
         [SupportedOSPlatform("windows")]
         private void btnSalir_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
+
         [SupportedOSPlatform("windows")]
         private void btnMaximizar_Click(object sender, EventArgs e)
         {
-            if(WindowState == FormWindowState.Normal)
+            if (WindowState == FormWindowState.Normal)
                 this.WindowState = FormWindowState.Maximized;
             else
                 this.WindowState = FormWindowState.Normal;
         }
+
         [SupportedOSPlatform("windows")]
         private void btnMinimizar_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
         }
-
     }
 }

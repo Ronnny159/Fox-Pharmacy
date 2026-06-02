@@ -27,26 +27,24 @@ internal static class Program
         servicios.AgregarCapaBLL();
 
         // ===== REGISTRAR FORMULARIOS =====
-        // Registrar TODOS los formularios que usan DI
-        servicios.AddTransient<LoginForm>();
-        servicios.AddTransient<MainForm>();
+        // Todos los formularios ahora usan DI correctamente
+        servicios.AddTransient < LoginForm > ();
+        servicios.AddTransient < MainForm > ();
         servicios.AddTransient<ProductosForm>();
-        servicios.AddTransient<InventarioForm>();
-        servicios.AddTransient<ClientesForm>();
+        servicios.AddTransient < InventarioForm > ();
+        servicios.AddTransient < ClientesForm > ();
         servicios.AddTransient<VentasForm>();
-        servicios.AddTransient<UsuariosForm>();
-        servicios.AddTransient<ReportesForm>();
-        servicios.AddTransient<AlertasForm>();
-        servicios.AddTransient<ConfiguracionForm>();
-        servicios.AddTransient<DetallesProductoForm>();
+        servicios.AddTransient < UsuariosForm > ();
+        servicios.AddTransient < ReportesForm > ();
+        servicios.AddTransient < AlertasForm > ();
+        servicios.AddTransient < ConfiguracionForm > ();
 
         ServiceProvider = servicios.BuildServiceProvider();
 
         // Ejecutar la aplicación
-
         using (var scope = ServiceProvider.CreateScope())
         {
-            var loginForm = scope.ServiceProvider.GetRequiredService<LoginForm>();
+            var loginForm = scope.ServiceProvider.GetRequiredService < LoginForm > ();
             Application.Run(loginForm);
         }
     }

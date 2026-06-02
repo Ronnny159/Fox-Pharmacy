@@ -8,5 +8,4 @@ namespace Entity;
 public abstract class BaseEntity
 {
     public DateTime FechaCreacion { get; set; } = DateTime.Now;
-    public bool Activo { get; set; } = true;
 }

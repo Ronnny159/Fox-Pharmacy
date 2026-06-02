@@ -1,8 +1,5 @@
 ﻿using BLL.Interfaces;
-using BLL.DTOs;
-using BLL.Services;
-using DAL.DAO;
-using DAL.Core;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Drawing;
 using System.Runtime.Versioning;
@@ -15,11 +12,11 @@ namespace GUI
     {
         private readonly IUsuarioService _usuarioService;
 
-        public LoginForm()
+        // Constructor con DI - recibe el servicio del contenedor
+        public LoginForm(IUsuarioService usuarioService)
         {
             InitializeComponent();
-            var usuarioDAO = new UsuarioDAO(OracleConnectionManager.Instancia);
-            _usuarioService = new UsuarioService(usuarioDAO);
+            _usuarioService = usuarioService;
         }
 
         private void btnSalir_Click_1(object sender, EventArgs e)
@@ -67,6 +64,7 @@ namespace GUI
         {
             try
             {
+                // Validaciones de entrada
                 if (string.IsNullOrWhiteSpace(txtUsuario.Text))
                 {
                     MessageBox.Show("Ingrese su nombre de usuario.", "Validación",
@@ -81,7 +79,8 @@ namespace GUI
                     return;
                 }
 
-                ResultadoOperacion resultado = _usuarioService.Autenticar(
+                // Autenticar mediante el servicio inyectado
+                var resultado = _usuarioService.Autenticar(
                     txtUsuario.Text.Trim(),
                     txtContraseña.Text);
 
@@ -92,35 +91,59 @@ namespace GUI
                     return;
                 }
 
-                // Obtener el ID del usuario desde el resultado
+                // Extraer datos del usuario autenticado
                 dynamic datos = resultado.Datos;
                 int usuarioId = datos.IdUsuario;
 
-                // Abrir MainForm con el ID del usuario
-                MainForm main = new MainForm(usuarioId);
-                main.Show();
+                // Crear nuevo scope para resolver MainForm (evita dispose del scope actual)
+                var mainForm = Program.ServiceProvider
+                    .CreateScope()
+                    .ServiceProvider
+                    .GetRequiredService < MainForm > ();
+
+                mainForm.SetUsuarioId(usuarioId);
+
+                mainForm.Show();
                 this.Hide();
+            }
+            catch (Oracle.ManagedDataAccess.Client.OracleException ex) when (ex.Number == 1017)
+            {
+                MessageBox.Show(
+                    "Error ORA-01017: Usuario o contraseña de Oracle incorrectos.\n\n" +
+                    "Verifique:\n" +
+                    "1. Que ejecutó el Script 01 como SYSDBA\n" +
+                    "2. Que el usuario PHARMA_USER existe en la base de datos\n" +
+                    "3. Que App.config tiene: User Id=PHARMA_USER;Password=Pharma123\n" +
+                    "4. Que el SERVICE_NAME coincide con su PDB (XEPDB1 u ORCLPDB1)",
+                    "Error de conexión a Oracle", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Oracle.ManagedDataAccess.Client.OracleException ex) when (ex.Number == 12541 || ex.Number == 12543)
+            {
+                MessageBox.Show(
+                    "Error ORA-" + ex.Number + ": No se puede conectar al servidor Oracle.\n\n" +
+                    "Verifique:\n" +
+                    "1. Que el servicio OracleServiceXE (o OracleOraDB...) está iniciado\n" +
+                    "2. Que el listener de Oracle está activo (lsnrctl status)\n" +
+                    "3. Que el HOST y PORT en App.config son correctos",
+                    "Servidor Oracle no disponible", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al iniciar sesión: {ex.Message}", "Error",
+                MessageBox.Show($"Error inesperado: {ex.Message}\n\n{ex.StackTrace}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void txtUsuario_TextChanged(object sender, EventArgs e)
         {
-
         }
 
         private void txt1erNombre_TextChanged(object sender, EventArgs e)
         {
-
         }
 
         private void label4_Click(object sender, EventArgs e)
         {
-
         }
     }
 }
