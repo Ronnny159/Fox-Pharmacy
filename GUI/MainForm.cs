@@ -175,9 +175,12 @@ namespace GUI
         [SupportedOSPlatform("windows")]
         private void btnConfiguracion_Click(object sender, EventArgs e)
         {
-            var configForm = _serviceProvider.GetRequiredService < ConfiguracionForm > ();
+           
+            // Opción 1: Si tienes el usuarioId guardado en MainForm
+            var configForm = new ConfiguracionForm(_usuarioId);  // ← Usa el constructor directamente
             configForm.ShowDialog();
         }
+        
 
         [SupportedOSPlatform("windows")]
         private void btnCerrarFormHijo_Click(object sender, EventArgs e)
