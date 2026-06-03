@@ -49,6 +49,7 @@
             label7 = new System.Windows.Forms.Label();
             chkDescuentoPersonalizado = new System.Windows.Forms.RadioButton();
             lblCantidad = new System.Windows.Forms.Label();
+            btnLimpiarBusqueda = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
             SuspendLayout();
             // 
@@ -272,11 +273,23 @@
             // lblCantidad
             // 
             lblCantidad.AutoSize = true;
-            lblCantidad.Location = new System.Drawing.Point(753, 36);
+            lblCantidad.Location = new System.Drawing.Point(721, 24);
             lblCantidad.Name = "lblCantidad";
             lblCantidad.Size = new System.Drawing.Size(10, 15);
             lblCantidad.TabIndex = 23;
             lblCantidad.Text = " ";
+            // 
+            // btnLimpiarBusqueda
+            // 
+            btnLimpiarBusqueda.FlatAppearance.BorderSize = 0;
+            btnLimpiarBusqueda.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnLimpiarBusqueda.Location = new System.Drawing.Point(585, 20);
+            btnLimpiarBusqueda.Name = "btnLimpiarBusqueda";
+            btnLimpiarBusqueda.Size = new System.Drawing.Size(75, 23);
+            btnLimpiarBusqueda.TabIndex = 24;
+            btnLimpiarBusqueda.Text = "Limpiar";
+            btnLimpiarBusqueda.UseVisualStyleBackColor = true;
+            btnLimpiarBusqueda.Click += btnLimpiarBusqueda_Click;
             // 
             // ProductosForm
             // 
@@ -284,6 +297,7 @@
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             BackColor = System.Drawing.SystemColors.ControlLightLight;
             ClientSize = new System.Drawing.Size(860, 470);
+            Controls.Add(btnLimpiarBusqueda);
             Controls.Add(lblCantidad);
             Controls.Add(chkDescuentoPersonalizado);
             Controls.Add(label7);
@@ -337,5 +351,6 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.RadioButton chkDescuentoPersonalizado;
         private System.Windows.Forms.Label lblCantidad;
+        private System.Windows.Forms.Button btnLimpiarBusqueda;
     }
 }

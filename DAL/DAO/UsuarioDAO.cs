@@ -74,17 +74,33 @@ public class UsuarioDAO : BaseDAO, IUsuarioDAO
 
     private Usuario MapearUsuario(OracleDataReader reader)
     {
+        // Algunos cursores no retornan HASH_CONTRASENA (ej: OBTENER_TODOS_USUARIOS),
+        // por eso se verifica si la columna existe antes de leerla.
+        bool tieneHash = TieneColumna(reader, "HASH_CONTRASENA");
+
         return new Usuario
         {
             IdUsuario = reader.GetInt32(reader.GetOrdinal("ID_USUARIO")),
             NombreUsuario = LeerString(reader, "NOMBRE_USUARIO"),
-            HashContrasena = LeerString(reader, "HASH_CONTRASENA"),
+            HashContrasena = tieneHash ? LeerString(reader, "HASH_CONTRASENA") : string.Empty,
             NombreCompleto = LeerString(reader, "NOMBRE_COMPLETO"),
             Rol = LeerChar(reader, "ROL"),
             DocumentoIdentidad = LeerString(reader, "DOCUMENTO_IDENTIDAD"),
             Estado = LeerChar(reader, "ESTADO"),
-            FechaCreacion = reader.GetDateTime(reader.GetOrdinal("FECHA_CREACION"))
+            FechaCreacion = LeerFechaNulo(reader, "FECHA_CREACION") ?? DateTime.MinValue
         };
+    }
+
+    /// <summary>
+    /// Verifica si una columna existe en el resultado actual del reader.
+    /// Necesario porque distintos cursores de Oracle retornan columnas distintas.
+    /// </summary>
+    private static bool TieneColumna(OracleDataReader reader, string columna)
+    {
+        for (int i = 0; i < reader.FieldCount; i++)
+            if (reader.GetName(i).Equals(columna, StringComparison.OrdinalIgnoreCase))
+                return true;
+        return false;
     }
 
     IEnumerable<Usuario> IUsuarioDAO.ObtenerTodos()

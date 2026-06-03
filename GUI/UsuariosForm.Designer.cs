@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             lblRegistrarUsuario = new System.Windows.Forms.Label();
-            dataGridView1 = new System.Windows.Forms.DataGridView();
+            dgvUsuarios = new System.Windows.Forms.DataGridView();
             lblTablaUsuarios = new System.Windows.Forms.Label();
             label9 = new System.Windows.Forms.Label();
             label8 = new System.Windows.Forms.Label();
@@ -51,7 +51,7 @@
             btnEditarUsuario = new System.Windows.Forms.Button();
             btnActivarUsuario = new System.Windows.Forms.Button();
             btnResetearContraseña = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             SuspendLayout();
             // 
             // lblRegistrarUsuario
@@ -64,13 +64,13 @@
             lblRegistrarUsuario.TabIndex = 0;
             lblRegistrarUsuario.Text = "Registrar Usuario";
             // 
-            // dataGridView1
+            // dgvUsuarios
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new System.Drawing.Point(399, 56);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new System.Drawing.Size(420, 335);
-            dataGridView1.TabIndex = 1;
+            dgvUsuarios.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvUsuarios.Location = new System.Drawing.Point(399, 56);
+            dgvUsuarios.Name = "dgvUsuarios";
+            dgvUsuarios.Size = new System.Drawing.Size(420, 335);
+            dgvUsuarios.TabIndex = 1;
             // 
             // lblTablaUsuarios
             // 
@@ -282,12 +282,12 @@
             Controls.Add(txt2doNombre);
             Controls.Add(txt1erNombre);
             Controls.Add(lblTablaUsuarios);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvUsuarios);
             Controls.Add(lblRegistrarUsuario);
             Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             Name = "UsuariosForm";
             Text = "UsuarioForm";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvUsuarios).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -296,7 +296,7 @@
         #endregion
 
         private System.Windows.Forms.Label lblRegistrarUsuario;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvUsuarios;
         private System.Windows.Forms.Label lblTablaUsuarios;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label8;

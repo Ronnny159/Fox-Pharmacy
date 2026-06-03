@@ -25,8 +25,8 @@ public class UsuarioService : IUsuarioService
             if (string.IsNullOrWhiteSpace(contrasena))
                 return ResultadoOperacion.Fallo("La contraseña es obligatoria.");
 
-            //string hashContrasena = CalcularHashSHA256(contrasena);
-            var usuario = _usuarioDAO.ObtenerPorCredenciales(nombreUsuario.ToLower(), contrasena);
+            string hashContrasena = CalcularHashSHA256(contrasena);
+            var usuario = _usuarioDAO.ObtenerPorCredenciales(nombreUsuario.ToLower(), hashContrasena);
 
             if (usuario is null)
                 return ResultadoOperacion.Fallo("Credenciales incorrectas.");

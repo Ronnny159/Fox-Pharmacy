@@ -16,6 +16,9 @@ namespace GUI
     public partial class ProductosForm : Form
     {
         private readonly IProductoService _productoService;
+        private BindingSource bindingSourceProductos;
+        private List<Producto> todosLosProductos;
+        private bool esBusquedaActiva = false;
 
 
         [SupportedOSPlatform("windows")]
@@ -46,6 +49,7 @@ namespace GUI
             btnDetallesProducto.BackColor = Colores.ColorPrimario;
             btnEliminarProductos.BackColor = Colores.ColorPrimario;
             btnBuscarPorCodigo.BackColor = Colores.ColorPrimario;
+            btnLimpiarBusqueda.BackColor = Colores.ColorPrimario;
             lblAgregarProductos.ForeColor = Colores.ColorSecundario;
             lblTablaProductos.ForeColor = Colores.ColorSecundario;
 
@@ -259,13 +263,13 @@ namespace GUI
         {
             if (dgvProductos.Columns.Count == 0) return;
 
-            // Deshabilitar AutoSizeColumnsMode temporalmente para evitar race conditions
+            // Deshabilitar AutoSizeColumnsMode temporalmente
             dgvProductos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
             try
             {
-                // Cambiar títulos y anchos usando índice en lugar de nombre para mayor fiabilidad
-                var columnConfig = new Dictionary<string, (string headerText, int width)>
+                // Configuración de columnas que SI quieres mostrar (segunda foto)
+                var columnasAMostrar = new Dictionary<string, (string headerText, int width)>
         {
             { "IdProducto", ("ID", 60) },
             { "Codigo", ("Código", 100) },
@@ -273,23 +277,52 @@ namespace GUI
             { "Descripcion", ("Descripción", 150) },
             { "EsControlado", ("Controlado", 80) },
             { "StockMinimo", ("Stock Mínimo", 100) },
-            { "EtiquetaDescuento", ("Tipo Descuento", 120) },
-            { "DescuentoProximidadVencimiento", ("Valor Descuento", 120) }
+            { "DescuentoProximidadVencimiento", ("Valor Descuento", 120) },
+            { "EtiquetaDescuento", ("Tipo Descuento", 120) }
+        };
+
+                // Configurar columnas que NO quieres mostrar (primera foto)
+                var columnasAOcultar = new HashSet<string>
+        {
+            "Estado", "EstaActivo", "UsaDescuentoPersonalizado", "Tipo Descuento", "Lotes", "FechaCreacion", "EsControladoBool"
         };
 
                 foreach (DataGridViewColumn column in dgvProductos.Columns)
                 {
-                    if (columnConfig.ContainsKey(column.Name))
+                    if (esBusquedaActiva)
                     {
-                        var (headerText, width) = columnConfig[column.Name];
-                        column.HeaderText = headerText;
-                        column.Width = width;
+                        // ✅ MODO BÚSQUEDA: Ocultar columnas no deseadas
+                        if (columnasAOcultar.Contains(column.Name))
+                        {
+                            column.Visible = false;
+                        }
+                        else if (columnasAMostrar.ContainsKey(column.Name))
+                        {
+                            // Mostrar y personalizar las columnas que queremos
+                            column.Visible = true;
+                            var (headerText, width) = columnasAMostrar[column.Name];
+                            column.HeaderText = headerText;
+                            column.Width = width;
+                        }
+                    }
+                    else
+                    {
+                        // ✅ MODO NORMAL: Mostrar todas las columnas
+                        column.Visible = true;
+
+                        // Personalizar solo las columnas que están en el diccionario
+                        if (columnasAMostrar.ContainsKey(column.Name))
+                        {
+                            var (headerText, width) = columnasAMostrar[column.Name];
+                            column.HeaderText = headerText;
+                            column.Width = width;
+                        }
                     }
                 }
             }
             finally
             {
-                // Restaurar AutoSizeColumnsMode si es necesario
+                // Restaurar AutoSizeColumnsMode
                 dgvProductos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             }
         }
@@ -310,45 +343,62 @@ namespace GUI
             CargarTodosLosProductos();
         }
 
-        /// <summary>
-        /// Filtrar productos por texto (búsqueda en código o nombre)
-        /// </summary>
-        private void FiltrarProductos(string filtro)
+        private void btnBuscarPorCodigo_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(filtro))
-            {
-                CargarTodosLosProductos();
-                return;
-            }
+            string codigo = MostrarInputBox("Buscar Producto", "Ingrese el código del producto:");
 
+            if (!string.IsNullOrEmpty(codigo))
+            {
+                BuscarYMostrarProducto(codigo);
+
+            }
+        }
+
+        private void BuscarYMostrarProducto(string codigo)
+        {
             try
             {
-                // Si tienes un método de búsqueda en el servicio
-                var resultado = _productoService.ObtenerPorNombre(filtro); // Necesitas implementar esto
+                btnBuscarPorCodigo.Enabled = false;
+                Cursor.Current = Cursors.WaitCursor;
 
-                if (resultado.Exitoso)
+                var resultado = _productoService.ObtenerPorCodigo(codigo);
+
+                if (resultado.Exitoso && resultado.Datos != null)
                 {
-                    var productos = (IEnumerable<object>)resultado.Datos;
+                    var producto = resultado.Datos as Producto;
+                    var listaResultado = new List<Producto> { producto };
+
+                    // ✅ Activar modo búsqueda
+                    esBusquedaActiva = true;
+
+                    // Asignar datos
                     dgvProductos.DataSource = null;
-                    dgvProductos.DataSource = productos.ToList();
-                    lblCantidad.Text = $"Resultados: {productos.Count()}";
+                    dgvProductos.DataSource = listaResultado;
+
+                    // ✅ Personalizar columnas según el modo
+                    PersonalizarColumnasGrid();
+
+                    lblCantidad.Text = $"🔍 Resultado: 1 producto encontrado";
+                    dgvProductos.BackgroundColor = Color.LightYellow;
+                    btnLimpiarBusqueda.Visible = true;
+                }
+                else
+                {
+                    MessageBox.Show($"❌ {resultado.Mensaje}", "Producto No Encontrado",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    dgvProductos.DataSource = null;
+                    lblCantidad.Text = "🔍 Búsqueda sin resultados";
                 }
             }
             catch (Exception ex)
             {
-                // Si no hay método de búsqueda, filtra en memoria
-                var dataSource = dgvProductos.DataSource as List<dynamic>;
-                // Implementar filtro en memoria si es necesario
+                MessageBox.Show($"Error al buscar: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void btnBuscarPorCodigo_Click(object sender, EventArgs e)
-        {
-            string valor = MostrarInputBox("Buscar", "Ingrese número o texto:");
-
-            if (!string.IsNullOrEmpty(valor))
+            finally
             {
-                ProcesarValor(valor); // Tu función que lee el valor
+                btnBuscarPorCodigo.Enabled = true;
+                Cursor.Current = Cursors.Default;
             }
         }
 
@@ -404,7 +454,111 @@ namespace GUI
 
         private void btnEliminarProductos_Click(object sender, EventArgs e)
         {
+            try
+            {
+                // Validar selección
+                if (dgvProductos.SelectedRows.Count == 0 && dgvProductos.CurrentRow == null)
+                {
+                    MessageBox.Show("Seleccione un producto para eliminar.",
+                        "Sin selección", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
 
+                // Obtener la fila seleccionada (prioriza SelectedRows si hay múltiples)
+                DataGridViewRow filaSeleccionada = dgvProductos.SelectedRows.Count > 0 ?
+                    dgvProductos.SelectedRows[0] : dgvProductos.CurrentRow;
+
+                // Validar que la celda del ID no sea null
+                if (filaSeleccionada.Cells["IdProducto"].Value == null)
+                {
+                    MessageBox.Show("No se pudo obtener el ID del producto.",
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                int idProducto = Convert.ToInt32(filaSeleccionada.Cells["IdProducto"].Value);
+                string nombreProducto = filaSeleccionada.Cells["Nombre"].Value?.ToString() ?? "Sin nombre";
+                string codigoProducto = filaSeleccionada.Cells["Codigo"]?.Value?.ToString() ?? "N/A";
+
+                // Confirmación personalizada
+                DialogResult resultado = MessageBox.Show(
+                    $"¿Está seguro de eliminar el siguiente producto?\n\n" +
+                    $"📦 Código: {codigoProducto}\n" +
+                    $"📝 Nombre: {nombreProducto}\n" +
+                    $"🔢 ID: {idProducto}\n\n" +
+                    $"⚠️ ADVERTENCIA:\n" +
+                    $"• Se verificará si tiene lotes activos\n" +
+                    $"• Si tiene lotes activos NO se podrá eliminar\n" +
+                    $"• Esta acción es irreversible\n\n" +
+                    $"¿Desea continuar?",
+                    "Confirmar eliminación",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2);
+
+                if (resultado == DialogResult.Yes)
+                {
+                    // Mostrar indicador de carga
+                    Cursor.Current = Cursors.WaitCursor;
+                    btnEliminarProductos.Enabled = false;
+
+                    try
+                    {
+                        // Llamar a la función Eliminar
+                        var resultadoOperacion = _productoService.Eliminar(idProducto);
+
+                        if (resultadoOperacion.Exitoso)
+                        {
+                            // Éxito - mostrar mensaje del servicio
+                            MessageBox.Show($"✅ {resultadoOperacion.Mensaje}",
+                                "Eliminación exitosa",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+
+                            // Recargar el DataGridView
+                            CargarTodosLosProductos();
+                        }
+                        else
+                        {
+                            // Error - mostrar el mensaje que viene del servicio
+                            // (incluye los mensajes de lotes activos o producto no encontrado)
+                            MessageBox.Show($"❌ {resultadoOperacion.Mensaje}",
+                                "No se puede eliminar",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                        }
+                    }
+                    finally
+                    {
+                        Cursor.Current = Cursors.Default;
+                        btnEliminarProductos.Enabled = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}",
+                    "Error del sistema",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                // Habilitar botón nuevamente en caso de error
+                btnEliminarProductos.Enabled = true;
+                Cursor.Current = Cursors.Default;
+            }
+        }
+
+        private void btnLimpiarBusqueda_Click(object sender, EventArgs e)
+        {
+            // ✅ Desactivar modo búsqueda
+            esBusquedaActiva = false;
+
+            // Recargar todos los productos
+            CargarTodosLosProductos();
+
+            // Restaurar colores
+            dgvProductos.BackgroundColor = SystemColors.Window;
+            btnLimpiarBusqueda.Visible = false;
         }
     }
 
