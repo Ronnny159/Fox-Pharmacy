@@ -117,4 +117,16 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnLimpiarBusqueda.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1
+        MAAA6mAAADqYAAAXcJy6UTwAAAAHdElNRQfqBgMOOAT8kp3iAAABB0lEQVQ4T5XTT07CQBiG8brAjWCE
+        rXIG/HMNIizYqmBYY/Qk6hFUTuACuARuJSpLdiQcgASfh7RNoSUpb/JLM0Pb+Wb6EWSkgHPc4hFtXMD5
+        EzRxjFS86R1/+MY4vDp+wwdmqGEjdfxgiAaqKOMUd5hjhQWuEMcVf/GCrJJ6WMKHfUm8snuxVFfM3Avx
+        5m6ohSOs4w/uyVL3zg08FPeYJwfwHNZVPuALFQc5UsQn7h3su/IZJug4iPbsx8+Ta0zhF4pPe4Rdpx2l
+        hAH6OHTC+BYb5BW7XuD8M6zy0olk7DAbxQqSHebVsX3gg5admai33VOytx1bamrF7UT/Kvv5Kbw6dj6R
+        IPgHTEU0VszAS50AAAAASUVORK5CYII=
+</value>
+  </data>
 </root>
