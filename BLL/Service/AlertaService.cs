@@ -10,90 +10,75 @@ public class AlertaService : IAlertaService
     private readonly ILoteDAO _loteDAO;
     private readonly IClienteDAO _clienteDAO;
 
-    public AlertaService(ILoteDAO loteDAO, IClienteDAO clienteDAO) { _loteDAO = loteDAO; _clienteDAO = clienteDAO; }
+    private readonly IProductoDAO _productoDAO;  // ← agregar este campo arriba
 
-    public ResultadoOperacion ObtenerAlertasInflacionPendientes()
+    public AlertaService(ILoteDAO loteDAO, IClienteDAO clienteDAO, IProductoDAO productoDAO)
     {
-        try
-        {
-            var lotes = _loteDAO.ObtenerTodosActivos();
-            var alertas = lotes.GroupBy(l => l.IdProducto).SelectMany(grupo =>
-            {
-                var ordenados = grupo.OrderBy(l => l.FechaCreacion).ToList();
-                var lista = new List<object>();
-                for (int i = 1; i < ordenados.Count; i++)
-                {
-                    var ant = ordenados[i - 1]; var act = ordenados[i];
-                    if (act.PrecioCompra > ant.PrecioCompra)
-                    {
-                        decimal pct = ant.PrecioCompra > 0 ? ((act.PrecioCompra - ant.PrecioCompra) / ant.PrecioCompra) * 100m : 0m;
-                        lista.Add(new { ProductoId = grupo.Key, LoteAnteriorId = ant.IdLote, LoteActualId = act.IdLote, CodigoLoteActual = act.CodigoLote, PrecioAnterior = ant.PrecioCompra, PrecioActual = act.PrecioCompra, PorcentajeAumento = Math.Round(pct, 2), FechaDeteccion = act.FechaCreacion });
-                    }
-                }
-                return lista;
-            }).ToList();
-            return ResultadoOperacion.Exito($"{alertas.Count} alerta(s) de inflación.", alertas);
-        }
-        catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
+        _loteDAO = loteDAO;
+        _clienteDAO = clienteDAO;
+        _productoDAO = productoDAO;  // ← agregar esta línea
     }
 
-    public ResultadoOperacion MarcarAlertaAtendida(int alertaId, int usuarioId)
-    {
-        try
-        {
-            if (alertaId <= 0) return ResultadoOperacion.Fallo("ID de alerta no válido.");
-            if (usuarioId <= 0) return ResultadoOperacion.Fallo("ID de usuario no válido.");
-            var lote = _loteDAO.ObtenerPorId(alertaId);
-            if (lote is null) return ResultadoOperacion.Fallo($"Alerta con ID {alertaId} no encontrada.");
-            if (lote.Estado == 'A') _loteDAO.ActualizarStock(lote.IdLote, lote.CantidadActual, EstadoLote.Activo);
-            return ResultadoOperacion.Exito($"Alerta {alertaId} atendida por usuario {usuarioId}.");
-        }
-        catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
-    }
 
-    public ResultadoOperacion ActualizarLotesVencidos()
+
+
+    public ResultadoOperacion ObtenerLotesProximosAVencer(int diasUmbral = 30)
     {
         try
         {
             var hoy = DateTime.Today;
-            var vencidos = _loteDAO.ObtenerTodosActivos().Where(l => l.FechaVencimiento.Date < hoy && l.Estado == 'A').ToList();
-            foreach (var l in vencidos) _loteDAO.ActualizarStock(l.IdLote, l.CantidadActual, EstadoLote.Vencido);
-            return ResultadoOperacion.Exito($"{vencidos.Count} lote(s) marcados como vencidos.", vencidos.Select(l => new { l.IdLote, l.CodigoLote, l.IdProducto, l.FechaVencimiento, l.CantidadActual }).ToList());
+            var lotes = _loteDAO.ObtenerTodosActivos()
+                .Where(l => l.Estado == 'A'
+                         && l.FechaVencimiento.Date > hoy
+                         && (l.FechaVencimiento.Date - hoy).Days <= diasUmbral)
+                .OrderBy(l => l.FechaVencimiento)
+                .ToList();
+
+            return ResultadoOperacion.Exito($"{lotes.Count} lote(s) próximos a vencer.", lotes);
         }
         catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
     }
 
-    public ResultadoOperacion EnviarAlertaFidelizacion(int clienteId, string tipo, string mensaje, int? productoId = null, int? loteId = null)
+    public ResultadoOperacion ObtenerProductosStockMinimo()
     {
         try
         {
-            if (clienteId <= 0) return ResultadoOperacion.Fallo("ID de cliente no válido.");
-            if (string.IsNullOrWhiteSpace(tipo)) return ResultadoOperacion.Fallo("Tipo obligatorio.");
-            if (string.IsNullOrWhiteSpace(mensaje)) return ResultadoOperacion.Fallo("Mensaje obligatorio.");
-            var tiposValidos = new[] { "VENCIMIENTO_PROXIMO", "REPOSICION", "STOCK_BAJO", "PERSONALIZADA" };
-            if (!tiposValidos.Contains(tipo.ToUpper())) return ResultadoOperacion.Fallo($"Tipo no reconocido: '{tipo}'.");
+            var productos = _productoDAO.ObtenerTodos();
+            var lotes = _loteDAO.ObtenerTodosActivos();
 
-            var cliente = _clienteDAO.ObtenerPorId(clienteId);
-            if (cliente is null) return ResultadoOperacion.Fallo($"Cliente con ID {clienteId} no encontrado.");
-            if (string.IsNullOrWhiteSpace(cliente.ChatId)) return ResultadoOperacion.Fallo($"'{cliente.NombreCompleto}' no tiene Telegram vinculado.");
+            var resultado = productos
+                .Where(p => {
+                    // Sumar SOLO por CantidadActual, ignorar el estado del lote
+                    int stock = lotes.Where(l => l.IdProducto == p.IdProducto)
+                                     .Sum(l => l.CantidadActual);
+                    return stock > 0 && stock <= p.StockMinimo;
+                })
+                .OrderBy(p => p.Nombre)
+                .ToList();
 
-            var alerta = new AlertaFidelizacion { IdCliente = clienteId, TipoAlerta = tipo.ToUpper()[0], Mensaje = mensaje, IdProducto = productoId, IdLote = loteId, FechaEnvio = DateTime.Now, Estado = 'E' };
-            return ResultadoOperacion.Exito($"Alerta enviada a '{cliente.NombreCompleto}'.", alerta);
+            return ResultadoOperacion.Exito($"{resultado.Count} producto(s) con stock al mínimo.", resultado);
         }
         catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
     }
 
-    public ResultadoOperacion ObtenerAlertasCliente(int clienteId)
+    public ResultadoOperacion ObtenerProductosAgotados()
     {
         try
         {
-            if (clienteId <= 0) return ResultadoOperacion.Fallo("ID de cliente no válido.");
-            var cliente = _clienteDAO.ObtenerPorId(clienteId);
-            if (cliente is null) return ResultadoOperacion.Fallo($"Cliente con ID {clienteId} no encontrado.");
-            if (string.IsNullOrWhiteSpace(cliente.MedicamentoRecurrente)) return ResultadoOperacion.Exito($"'{cliente.NombreCompleto}' no tiene medicamento recurrente.", new List<object>());
+            var productos = _productoDAO.ObtenerTodos();
+            var lotes = _loteDAO.ObtenerTodosActivos();
 
-            var resumen = new { ClienteId = cliente.IdCliente, NombreCliente = cliente.NombreCompleto, MedicamentoRecurrente = cliente.MedicamentoRecurrente, TieneTelegram = !string.IsNullOrWhiteSpace(cliente.ChatId) };
-            return ResultadoOperacion.Exito($"Datos de alertas para '{cliente.NombreCompleto}'.", resumen);
+            var resultado = productos
+                .Where(p => {
+                    // Stock total real sin importar el estado del lote
+                    int stock = lotes.Where(l => l.IdProducto == p.IdProducto)
+                                     .Sum(l => l.CantidadActual);
+                    return stock == 0;
+                })
+                .OrderBy(p => p.Nombre)
+                .ToList();
+
+            return ResultadoOperacion.Exito($"{resultado.Count} producto(s) agotados.", resultado);
         }
         catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
     }
