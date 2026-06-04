@@ -81,31 +81,27 @@ namespace GUI
             var resultado = _productoService.ObtenerTodos();
             if (resultado.Exitoso && resultado.Datos != null)
             {
-                var productosAnonimos = resultado.Datos as IEnumerable<dynamic>;
+                var productos = (IEnumerable<object>)resultado.Datos;
+                _listaProductos = new List<Producto>();
 
-                if (productosAnonimos != null && productosAnonimos.Any())
+                foreach (var item in productos)
                 {
-                    _listaProductos = new List<Producto>();
-
-                    foreach (var item in productosAnonimos)
+                    var tipo = item.GetType();
+                    _listaProductos.Add(new Producto
                     {
-                        var producto = new Producto
-                        {
-                            IdProducto = item.IdProducto,
-                            Nombre = item.Nombre,
-                            Codigo = item.Codigo ?? "",
-                            Descripcion = item.Descripcion ?? "",
-                            StockMinimo = item.StockMinimo
-                        };
-                        _listaProductos.Add(producto);
-                    }
-
-                    cboxCodigoProd.DataSource = null;
-                    cboxCodigoProd.DisplayMember = "Nombre";
-                    cboxCodigoProd.ValueMember = "IdProducto";
-                    cboxCodigoProd.DataSource = _listaProductos;
-                    cboxCodigoProd.SelectedIndex = -1;
+                        IdProducto = (int)tipo.GetProperty("IdProducto").GetValue(item),
+                        Nombre = (string)tipo.GetProperty("Nombre").GetValue(item),
+                        Codigo = (string)(tipo.GetProperty("Codigo").GetValue(item) ?? ""),
+                        Descripcion = (string)(tipo.GetProperty("Descripcion").GetValue(item) ?? ""),
+                        StockMinimo = (int)tipo.GetProperty("StockMinimo").GetValue(item)
+                    });
                 }
+
+                cboxCodigoProd.DataSource = null;
+                cboxCodigoProd.DisplayMember = "Nombre";
+                cboxCodigoProd.ValueMember = "IdProducto";
+                cboxCodigoProd.DataSource = _listaProductos;
+                cboxCodigoProd.SelectedIndex = -1;
             }
         }
 
@@ -121,18 +117,40 @@ namespace GUI
 
         private void MostrarLotesEnGrid(List<Lote> lotes)
         {
-            var lotesMostrar = lotes.Select(l => new
+            var lotesMostrar = new List<object>();
+
+            foreach (var lote in lotes)
             {
-                l.IdLote,
-                l.CodigoLote,
-                Producto = l.Producto?.Nombre ?? "N/A",
-                l.CantidadActual,
-                l.CantidadInicial,
-                l.PrecioVenta,
-                l.FechaVencimiento,
-                Estado = l.EstaActivo ? "Activo" : "Inactivo",
-                DiasPorVencer = l.DiasParaVencimiento
-            }).ToList();
+                string nombreProducto = "N/A";
+
+                // Obtener el producto si no está cargado
+                if (lote.Producto == null)
+                {
+                    var resultado = _productoService.ObtenerPorId(lote.IdProducto);
+                    if (resultado.Exitoso && resultado.Datos != null)
+                    {
+                        var producto = (Producto)resultado.Datos;
+                        nombreProducto = producto.Nombre;
+                    }
+                }
+                else
+                {
+                    nombreProducto = lote.Producto.Nombre;
+                }
+
+                lotesMostrar.Add(new
+                {
+                    lote.IdLote,
+                    lote.CodigoLote,
+                    Producto = nombreProducto,
+                    lote.CantidadActual,
+                    lote.CantidadInicial,
+                    lote.PrecioVenta,
+                    FechaVencimiento = lote.FechaVencimiento.ToString("dd/MM/yyyy"),
+                    Estado = lote.EstaActivo ? "Activo" : "Inactivo",
+                    DiasPorVencer = lote.DiasParaVencimiento
+                });
+            }
 
             dgvLotes.DataSource = null;
             dgvLotes.DataSource = lotesMostrar;
@@ -339,14 +357,30 @@ namespace GUI
             if (dgvLotes.SelectedRows.Count > 0)
             {
                 int idLote = (int)dgvLotes.SelectedRows[0].Cells["IdLote"].Value;
-                var resultado = _loteService.ObtenerPorId(idLote);
 
+                // Buscar el lote en la lista actual en lugar de llamar al servicio
+                var resultado = _loteService.ObtenerTodosActivos();
                 if (resultado.Exitoso && resultado.Datos != null)
                 {
-                    _loteSeleccionado = (Lote)resultado.Datos;
-                    CargarLoteEnFormulario(_loteSeleccionado);
-                    btnModificarLote.Enabled = true;
-                    btnEliminarLote.Enabled = true;
+                    var lotes = (List<Lote>)resultado.Datos;
+                    _loteSeleccionado = lotes.FirstOrDefault(l => l.IdLote == idLote);
+
+                    if (_loteSeleccionado != null)
+                    {
+                        // Cargar el producto si es necesario
+                        if (_loteSeleccionado.Producto == null)
+                        {
+                            var resultadoProducto = _productoService.ObtenerPorId(_loteSeleccionado.IdProducto);
+                            if (resultadoProducto.Exitoso && resultadoProducto.Datos != null)
+                            {
+                                _loteSeleccionado.Producto = (Producto)resultadoProducto.Datos;
+                            }
+                        }
+
+                        CargarLoteEnFormulario(_loteSeleccionado);
+                        btnModificarLote.Enabled = true;
+                        btnEliminarLote.Enabled = true;
+                    }
                 }
             }
         }

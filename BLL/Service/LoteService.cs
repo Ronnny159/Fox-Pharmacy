@@ -62,16 +62,8 @@ public class LoteService : ILoteService
         try
         {
             var lotes = _loteDAO.ObtenerTodosActivos();
-            if (lotes.Count == 0) return ResultadoOperacion.Exito("No hay lotes activos.", new List<object>());
-            int diasVentana = _parametroService.ObtenerDiasVentanaCritica();
-            var resultado = lotes.Select(l => new
-            {
-                l.IdLote, l.CodigoLote, l.IdProducto,
-                FechaVencimiento = l.FechaVencimiento.ToString("yyyy-MM-dd"),
-                l.DiasParaVencimiento, l.CantidadActual, l.PrecioCompra, l.PrecioVenta,
-                Estado = l.Estado, EnVentanaCritica = l.EstaEnVentanaCritica(diasVentana)
-            }).ToList();
-            return ResultadoOperacion.Exito($"{resultado.Count} lote(s) activos.", resultado);
+            if (lotes.Count == 0) return ResultadoOperacion.Exito("No hay lotes activos.", new List<Lote>());
+            return ResultadoOperacion.Exito($"{lotes.Count} lote(s) activos.", lotes);
         }
         catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
     }
