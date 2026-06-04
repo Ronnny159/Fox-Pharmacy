@@ -79,8 +79,8 @@ public class ProductoService : IProductoService
             if (string.IsNullOrWhiteSpace(producto.Nombre)) return ResultadoOperacion.Fallo("Nombre obligatorio.");
             if (string.IsNullOrWhiteSpace(producto.Descripcion)) return ResultadoOperacion.Fallo("Descripción obligatoria.");
             if (producto.StockMinimo < 0) return ResultadoOperacion.Fallo("Stock mínimo no puede ser negativo.");
-            if (producto.DescuentoProximidadVencimiento.HasValue && (producto.DescuentoProximidadVencimiento.Value <= 0 || producto.DescuentoProximidadVencimiento.Value > 1))
-                return ResultadoOperacion.Fallo("Descuento debe estar entre 0.01 y 1.00.");
+            if (producto.DescuentoProximidadVencimiento.HasValue && (producto.DescuentoProximidadVencimiento.Value <= 0 || producto.DescuentoProximidadVencimiento.Value > 100m))
+                return ResultadoOperacion.Fallo("Descuento debe estar entre 0 y 100.");
 
             var existente = _productoDAO.ObtenerPorCodigo(producto.Codigo.Trim().ToUpper());
             if (existente is not null) return ResultadoOperacion.Fallo($"Ya existe un producto con código '{producto.Codigo}'.");

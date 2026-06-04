@@ -9,6 +9,15 @@ public class ClienteDAO : BaseDAO, IClienteDAO
 {
     public ClienteDAO(IOracleConnectionFactory conexionFactory) : base(conexionFactory) { }
 
+    public List<Cliente> ObtenerTodos()
+    {
+        var lista = new List<Cliente>();
+        EjecutarCursor("PKG_PHARMASMART_CONFIG.OBTENER_TODOS_CLIENTES",
+            cmd => { },
+            reader => { while (reader.Read()) lista.Add(MapearCliente(reader)); });
+        return lista;
+    }
+
     public Cliente? ObtenerPorDocumento(string documento)
     {
         Cliente? resultado = null;
@@ -84,6 +93,22 @@ public class ClienteDAO : BaseDAO, IClienteDAO
             MedicamentoRecurrente = LeerString(reader, "MEDICAMENTO_RECURRENTE"),
             Estado = LeerChar(reader, "ESTADO")
         };
+    }
+
+    public void ActivarCliente(string documento)
+    {
+        EjecutarProcedimiento("PKG_PHARMASMART_CONFIG.ACTIVAR_CLIENTE", cmd =>
+        {
+            cmd.Parameters.Add("p_doc", OracleDbType.Varchar2).Value = documento;
+        });
+    }
+
+    public void DesactivarCliente(string documento)
+    {
+        EjecutarProcedimiento("PKG_PHARMASMART_CONFIG.DESACTIVAR_CLIENTE", cmd =>
+        {
+            cmd.Parameters.Add("p_doc", OracleDbType.Varchar2).Value = documento;
+        });
     }
 
     IEnumerable<Cliente> IClienteDAO.ObtenerTodosFidelizacion()

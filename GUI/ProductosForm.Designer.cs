@@ -45,12 +45,15 @@
             label1 = new System.Windows.Forms.Label();
             txtCodigo = new System.Windows.Forms.TextBox();
             label2 = new System.Windows.Forms.Label();
-            chkControlado = new System.Windows.Forms.RadioButton();
             label7 = new System.Windows.Forms.Label();
             chkDescuentoPersonalizado = new System.Windows.Forms.RadioButton();
             lblCantidad = new System.Windows.Forms.Label();
             btnLimpiarBusqueda = new System.Windows.Forms.Button();
+            grpControlado = new System.Windows.Forms.GroupBox();
+            chkControladoNo = new System.Windows.Forms.RadioButton();
+            chkControlado = new System.Windows.Forms.RadioButton();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
+            grpControlado.SuspendLayout();
             SuspendLayout();
             // 
             // dgvProductos
@@ -239,17 +242,6 @@
             label2.TabIndex = 19;
             label2.Text = "Es Controlado?";
             // 
-            // chkControlado
-            // 
-            chkControlado.AutoSize = true;
-            chkControlado.Location = new System.Drawing.Point(211, 270);
-            chkControlado.Name = "chkControlado";
-            chkControlado.Size = new System.Drawing.Size(34, 19);
-            chkControlado.TabIndex = 20;
-            chkControlado.TabStop = true;
-            chkControlado.Text = "SI";
-            chkControlado.UseVisualStyleBackColor = true;
-            // 
             // label7
             // 
             label7.AutoSize = true;
@@ -291,17 +283,51 @@
             btnLimpiarBusqueda.UseVisualStyleBackColor = true;
             btnLimpiarBusqueda.Click += btnLimpiarBusqueda_Click;
             // 
+            // grpControlado
+            // 
+            grpControlado.BackColor = System.Drawing.Color.Transparent;
+            grpControlado.Controls.Add(chkControladoNo);
+            grpControlado.Controls.Add(chkControlado);
+            grpControlado.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            grpControlado.Location = new System.Drawing.Point(142, 255);
+            grpControlado.Name = "grpControlado";
+            grpControlado.Size = new System.Drawing.Size(179, 38);
+            grpControlado.TabIndex = 25;
+            grpControlado.TabStop = false;
+            // 
+            // chkControladoNo
+            // 
+            chkControladoNo.AutoSize = true;
+            chkControladoNo.Location = new System.Drawing.Point(105, 13);
+            chkControladoNo.Name = "chkControladoNo";
+            chkControladoNo.Size = new System.Drawing.Size(43, 19);
+            chkControladoNo.TabIndex = 27;
+            chkControladoNo.TabStop = true;
+            chkControladoNo.Text = "NO";
+            chkControladoNo.UseVisualStyleBackColor = true;
+            // 
+            // chkControlado
+            // 
+            chkControlado.AutoSize = true;
+            chkControlado.Location = new System.Drawing.Point(30, 13);
+            chkControlado.Name = "chkControlado";
+            chkControlado.Size = new System.Drawing.Size(34, 19);
+            chkControlado.TabIndex = 26;
+            chkControlado.TabStop = true;
+            chkControlado.Text = "SI";
+            chkControlado.UseVisualStyleBackColor = true;
+            // 
             // ProductosForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             BackColor = System.Drawing.SystemColors.ControlLightLight;
             ClientSize = new System.Drawing.Size(860, 470);
+            Controls.Add(grpControlado);
             Controls.Add(btnLimpiarBusqueda);
             Controls.Add(lblCantidad);
             Controls.Add(chkDescuentoPersonalizado);
             Controls.Add(label7);
-            Controls.Add(chkControlado);
             Controls.Add(label2);
             Controls.Add(txtCodigo);
             Controls.Add(label1);
@@ -323,6 +349,8 @@
             Name = "ProductosForm";
             Text = "ProductosForm";
             ((System.ComponentModel.ISupportInitialize)dgvProductos).EndInit();
+            grpControlado.ResumeLayout(false);
+            grpControlado.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
 
@@ -347,10 +375,12 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.RadioButton chkControlado;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.RadioButton chkDescuentoPersonalizado;
         private System.Windows.Forms.Label lblCantidad;
         private System.Windows.Forms.Button btnLimpiarBusqueda;
+        private System.Windows.Forms.GroupBox grpControlado;
+        private System.Windows.Forms.RadioButton chkControladoNo;
+        private System.Windows.Forms.RadioButton chkControlado;
     }
 }

@@ -10,10 +10,16 @@ namespace DAL.Interfaces;
 /// </summary>
 public interface IClienteDAO
 {
+
+    List<Cliente> ObtenerTodos();
     Cliente? ObtenerPorDocumento(string documento);
     Cliente? ObtenerPorId(int id);
     Cliente? ObtenerPorChatId(string chatId);
     IEnumerable<Cliente> ObtenerTodosFidelizacion();
     void Insertar(Cliente cliente);
     void Actualizar(Cliente cliente);
+
+    public void ActivarCliente(string documento);
+
+    public void DesactivarCliente(string documento);
 }

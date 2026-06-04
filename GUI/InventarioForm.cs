@@ -1,4 +1,7 @@
-﻿using System;
+﻿using BLL.Interfaces;
+using BLL.Services;
+using Entity;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,11 +16,22 @@ namespace GUI
 {
     public partial class InventarioForm : Form
     {
+        private readonly ILoteService _loteService;
+        private readonly IProductoService _productoService;
+        private List<Producto> _listaProductos;
+        private Lote _loteSeleccionado;
+
+
         [SupportedOSPlatform("windows")]
-        public InventarioForm()
+        public InventarioForm(ILoteService loteService, IProductoService productoService)
         {
             InitializeComponent();
+            _loteService = loteService;
+            _productoService = productoService;
             CargarColores();
+            ConfigurarDataGridView();
+            CargarProductosEnComboBox();
+            CargarTodosLosLotes();
         }
 
         [SupportedOSPlatform("windows")]
@@ -35,8 +49,6 @@ namespace GUI
             }
 
             lblRegistroLote.ForeColor = Colores.ColorSecundario;
-            lblExistencias.ForeColor = Colores.ColorSecundario;
-            lblVencimientos.ForeColor = Colores.ColorSecundario;
             btnAgregarLote.BackColor = Colores.ColorPrimario;
             btnBuscarLote.BackColor = Colores.ColorPrimario;
             btnModificarLote.BackColor = Colores.ColorPrimario;
@@ -44,5 +56,416 @@ namespace GUI
 
         }
 
+        private void ConfigurarDataGridView()
+        {
+            dgvLotes.AllowUserToAddRows = false;
+            dgvLotes.AllowUserToDeleteRows = false;
+            dgvLotes.ReadOnly = true;
+            dgvLotes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvLotes.RowHeadersVisible = false;
+            dgvLotes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvLotes.MultiSelect = false;
+
+            dgvLotes.ColumnHeadersDefaultCellStyle.BackColor = Colores.ColorPrimario;
+            dgvLotes.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvLotes.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10f, FontStyle.Bold);
+            dgvLotes.ColumnHeadersHeight = 35;
+
+            dgvLotes.DefaultCellStyle.Font = new Font("Segoe UI", 9f);
+            dgvLotes.DefaultCellStyle.SelectionBackColor = Color.LightSteelBlue;
+            dgvLotes.RowTemplate.Height = 25;
+        }
+
+        private void CargarProductosEnComboBox()
+        {
+            var resultado = _productoService.ObtenerTodos();
+            if (resultado.Exitoso && resultado.Datos != null)
+            {
+                var productosAnonimos = resultado.Datos as IEnumerable<dynamic>;
+
+                if (productosAnonimos != null && productosAnonimos.Any())
+                {
+                    _listaProductos = new List<Producto>();
+
+                    foreach (var item in productosAnonimos)
+                    {
+                        var producto = new Producto
+                        {
+                            IdProducto = item.IdProducto,
+                            Nombre = item.Nombre,
+                            Codigo = item.Codigo ?? "",
+                            Descripcion = item.Descripcion ?? "",
+                            StockMinimo = item.StockMinimo
+                        };
+                        _listaProductos.Add(producto);
+                    }
+
+                    cboxCodigoProd.DataSource = null;
+                    cboxCodigoProd.DisplayMember = "Nombre";
+                    cboxCodigoProd.ValueMember = "IdProducto";
+                    cboxCodigoProd.DataSource = _listaProductos;
+                    cboxCodigoProd.SelectedIndex = -1;
+                }
+            }
+        }
+
+        private void CargarTodosLosLotes()
+        {
+            var resultado = _loteService.ObtenerTodosActivos();
+            if (resultado.Exitoso && resultado.Datos != null)
+            {
+                var lotes = (List<Lote>)resultado.Datos;
+                MostrarLotesEnGrid(lotes);
+            }
+        }
+
+        private void MostrarLotesEnGrid(List<Lote> lotes)
+        {
+            var lotesMostrar = lotes.Select(l => new
+            {
+                l.IdLote,
+                l.CodigoLote,
+                Producto = l.Producto?.Nombre ?? "N/A",
+                l.CantidadActual,
+                l.CantidadInicial,
+                l.PrecioVenta,
+                l.FechaVencimiento,
+                Estado = l.EstaActivo ? "Activo" : "Inactivo",
+                DiasPorVencer = l.DiasParaVencimiento
+            }).ToList();
+
+            dgvLotes.DataSource = null;
+            dgvLotes.DataSource = lotesMostrar;
+        }
+
+
+        private void btnAgregarLote_Click(object sender, EventArgs e)
+        {
+            // Validar campos
+            if (cboxCodigoProd.SelectedIndex == -1)
+            {
+                MessageBox.Show("Seleccione un producto.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtCodLote.Text))
+            {
+                MessageBox.Show("Ingrese el código del lote.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCodLote.Focus();
+                return;
+            }
+
+            if (!int.TryParse(txtCantidad.Text, out int cantidad) || cantidad <= 0)
+            {
+                MessageBox.Show("La cantidad debe ser un número mayor a 0.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCantidad.Focus();
+                return;
+            }
+
+            if (!decimal.TryParse(txtPrecioCompra.Text, out decimal precioCompra) || precioCompra <= 0)
+            {
+                MessageBox.Show("El precio de compra debe ser mayor a 0.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPrecioCompra.Focus();
+                return;
+            }
+
+            if (!decimal.TryParse(txtPrecioVenta.Text, out decimal precioVenta) || precioVenta <= 0)
+            {
+                MessageBox.Show("El precio de venta debe ser mayor a 0.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPrecioVenta.Focus();
+                return;
+            }
+
+            if (precioVenta <= precioCompra)
+            {
+                MessageBox.Show("El precio de venta debe ser mayor al precio de compra.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                var nuevoLote = new Lote(cantidad)
+                {
+                    CodigoLote = txtCodLote.Text.Trim(),
+                    IdProducto = (int)cboxCodigoProd.SelectedValue,
+                    FechaFabricacion = dtpFechaFabricacion.Value,
+                    FechaVencimiento = dtpFechaVencimiento.Value,
+                    PrecioCompra = precioCompra,
+                    PrecioVenta = precioVenta,
+                    Estado = 'A'
+                };
+
+                var resultado = _loteService.InsertarLote(nuevoLote);
+
+                if (resultado.Exitoso)
+                {
+                    MessageBox.Show("Lote registrado correctamente.", "Éxito",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LimpiarFormulario();
+                    CargarTodosLosLotes();
+                }
+                else
+                {
+                    MessageBox.Show(resultado.Mensaje, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnLimpiarBusqueda_Click(object sender, EventArgs e)
+        {
+            LimpiarBusqueda();
+        }
+
+
+        private void btnModificarLote_Click(object sender, EventArgs e)
+        {
+            if (_loteSeleccionado == null)
+            {
+                MessageBox.Show("Seleccione un lote para modificar.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                _loteSeleccionado.PrecioCompra = decimal.Parse(txtPrecioCompra.Text);
+                _loteSeleccionado.PrecioVenta = decimal.Parse(txtPrecioVenta.Text);
+                _loteSeleccionado.FechaFabricacion = dtpFechaFabricacion.Value;
+                _loteSeleccionado.FechaVencimiento = dtpFechaVencimiento.Value;
+
+                var resultado = _loteService.ActualizarStock(_loteSeleccionado.IdLote, _loteSeleccionado.CantidadActual, EstadoLote.Activo);
+
+                if (resultado.Exitoso)
+                {
+                    MessageBox.Show("Lote actualizado correctamente.", "Éxito",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LimpiarFormularioYSeleccion();
+                    CargarTodosLosLotes();
+                }
+                else
+                {
+                    MessageBox.Show(resultado.Mensaje, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnBuscarLote_Click(object sender, EventArgs e)
+        {
+            string codigo = MostrarInputBox("Buscar Lote", "Ingrese el código del lote:");
+
+            if (!string.IsNullOrEmpty(codigo))
+            {
+                BuscarYMostrarLote(codigo);
+            }
+        }
+
+        private void btnEliminarLote_Click(object sender, EventArgs e)
+        {
+            if (_loteSeleccionado == null)
+            {
+                MessageBox.Show("Seleccione un lote para desactivar.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var confirmacion = MessageBox.Show(
+                $"¿Está seguro de desactivar el lote '{_loteSeleccionado.CodigoLote}'?\n\n" +
+                $"Producto: {_loteSeleccionado.Producto?.Nombre}\n" +
+                $"Cantidad actual: {_loteSeleccionado.CantidadActual} unidades",
+                "Confirmar Desactivación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirmacion != DialogResult.Yes)
+                return;
+
+            try
+            {
+                btnEliminarLote.Enabled = false;
+                Cursor.Current = Cursors.WaitCursor;
+
+                // Usar ActualizarStock con EstadoLote.Agotado
+                var resultado = _loteService.ActualizarStock(
+                    _loteSeleccionado.IdLote,
+                    _loteSeleccionado.CantidadActual,
+                    EstadoLote.Agotado);
+
+                if (resultado.Exitoso)
+                {
+                    MessageBox.Show($"Lote '{_loteSeleccionado.CodigoLote}' desactivado correctamente.", "Éxito",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    LimpiarFormularioYSeleccion();
+                    CargarTodosLosLotes(); // Recargar (los 'B' no se muestran porque ObtenerTodosActivos solo trae 'A')
+                }
+                else
+                {
+                    MessageBox.Show(resultado.Mensaje, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnEliminarLote.Enabled = true;
+                Cursor.Current = Cursors.Default;
+            }
+        }
+
+        private void dgvLotes_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvLotes.SelectedRows.Count > 0)
+            {
+                int idLote = (int)dgvLotes.SelectedRows[0].Cells["IdLote"].Value;
+                var resultado = _loteService.ObtenerPorId(idLote);
+
+                if (resultado.Exitoso && resultado.Datos != null)
+                {
+                    _loteSeleccionado = (Lote)resultado.Datos;
+                    CargarLoteEnFormulario(_loteSeleccionado);
+                    btnModificarLote.Enabled = true;
+                    btnEliminarLote.Enabled = true;
+                }
+            }
+        }
+
+        private void LimpiarFormulario()
+        {
+            cboxCodigoProd.SelectedIndex = -1;
+            txtCodLote.Clear();
+            txtCantidad.Text = string.Empty;
+            txtPrecioCompra.Text = string.Empty;
+            txtPrecioVenta.Text = string.Empty;
+            dtpFechaFabricacion.Value = DateTime.Now;
+            dtpFechaVencimiento.Value = DateTime.Now.AddMonths(6);
+            txtCodLote.Focus();
+        }
+
+        private void LimpiarFormularioYSeleccion()
+        {
+            LimpiarFormulario();
+            _loteSeleccionado = null;
+            btnModificarLote.Enabled = false;
+            btnEliminarLote.Enabled = false;
+            txtCodLote.ReadOnly = false;
+            cboxCodigoProd.Enabled = true;
+        }
+
+        private void BuscarYMostrarLote(string codigo)
+        {
+            try
+            {
+                btnBuscarLote.Enabled = false;
+                Cursor.Current = Cursors.WaitCursor;
+
+                // Buscar por código (necesitas agregar este método al servicio)
+                var lotes = (List<Lote>)_loteService.ObtenerTodosActivos().Datos;
+                var loteEncontrado = lotes?.FirstOrDefault(l => l.CodigoLote.Equals(codigo, StringComparison.OrdinalIgnoreCase));
+
+                if (loteEncontrado != null)
+                {
+                    var listaResultado = new List<Lote> { loteEncontrado };
+                    MostrarLotesEnGrid(listaResultado);
+                    lblCantidadBusqueda.Text = "🔍 Resultado: 1 lote encontrado";
+                    dgvLotes.BackgroundColor = Color.LightYellow;
+                    btnLimpiarBusqueda.Visible = true;
+                }
+                else
+                {
+                    MessageBox.Show($"❌ Lote '{codigo}' no encontrado.", "Lote No Encontrado",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al buscar: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnBuscarLote.Enabled = true;
+                Cursor.Current = Cursors.Default;
+            }
+        }
+
+        private void CargarLoteEnFormulario(Lote lote)
+        {
+            cboxCodigoProd.SelectedValue = lote.IdProducto;
+            txtCodLote.Text = lote.CodigoLote;
+            txtCantidad.Text = lote.CantidadActual.ToString();
+            txtPrecioCompra.Text = lote.PrecioCompra.ToString("0.##");
+            txtPrecioVenta.Text = lote.PrecioVenta.ToString("0.##");
+            dtpFechaFabricacion.Value = lote.FechaFabricacion;
+            dtpFechaVencimiento.Value = lote.FechaVencimiento;
+
+            txtCodLote.ReadOnly = true;
+            cboxCodigoProd.Enabled = false;
+        }
+
+        private string MostrarInputBox(string titulo, string mensaje)
+        {
+            Form prompt = new Form()
+            {
+                Width = 450,
+                Height = 160,
+                Text = titulo,
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false
+            };
+
+            Label label = new Label() { Text = mensaje, Left = 20, Top = 20, Width = 400 };
+            TextBox textBox = new TextBox() { Left = 20, Top = 50, Width = 400 };
+            Button confirmacion = new Button() { Text = "Aceptar", Left = 250, Width = 80, Top = 85, DialogResult = DialogResult.OK };
+            Button cancelar = new Button() { Text = "Cancelar", Left = 340, Width = 80, Top = 85, DialogResult = DialogResult.Cancel };
+
+            prompt.Controls.Add(label);
+            prompt.Controls.Add(textBox);
+            prompt.Controls.Add(confirmacion);
+            prompt.Controls.Add(cancelar);
+            prompt.AcceptButton = confirmacion;
+
+            return prompt.ShowDialog() == DialogResult.OK ? textBox.Text : string.Empty;
+        }
+
+
+
+        private void LimpiarBusqueda()
+        {
+            // Recargar todos los lotes
+            CargarTodosLosLotes();
+
+            // Restaurar color del grid
+            dgvLotes.BackgroundColor = Color.White;
+
+            // Ocultar botón de limpiar
+            btnLimpiarBusqueda.Visible = false;
+
+            lblCantidadBusqueda.Text = "";
+
+        }
     }
 }

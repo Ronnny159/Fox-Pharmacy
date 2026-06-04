@@ -129,7 +129,7 @@ namespace GUI
                     Descripcion = txtDescripcion.Text.Trim(),
                     EsControlado = chkControlado.Checked ? 'S' : 'N',
                     DescuentoProximidadVencimiento = chkDescuentoPersonalizado.Checked
-                        ? int.Parse(txtDescuentoPersonalizado.Text) / 100
+                        ? decimal.Parse(txtDescuentoPersonalizado.Text) / 100
                         : null,
                     Estado = 'A'  // Activo por defecto
                 };
@@ -436,20 +436,6 @@ namespace GUI
 
             inputForm.ShowDialog();
             return resultado;
-        }
-        private void ProcesarValor(string valor)
-        {
-            // Aquí pones la lógica que necesita leer el valor
-            if (int.TryParse(valor, out int numero))
-            {
-                MessageBox.Show($"Número recibido: {numero}");
-                // Tu código aquí...
-            }
-            else
-            {
-                MessageBox.Show($"Texto recibido: {valor}");
-                // Tu código aquí...
-            }
         }
 
         private void btnEliminarProductos_Click(object sender, EventArgs e)

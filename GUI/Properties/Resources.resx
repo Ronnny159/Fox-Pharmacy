@@ -145,6 +145,9 @@
   <data name="NameIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\NameIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="ReloadIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ReloadIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="1stName" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\1stName.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -165,5 +168,8 @@
   </data>
   <data name="1stSurname" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\1stSurname.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="reload-ui-svgrepo-com(1)" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\reload-ui-svgrepo-com(1).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

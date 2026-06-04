@@ -31,26 +31,34 @@
             lblCodigoLote = new System.Windows.Forms.Label();
             lblCodigoProducto = new System.Windows.Forms.Label();
             lblCantidadLote = new System.Windows.Forms.Label();
-            textBox1 = new System.Windows.Forms.TextBox();
-            textBox2 = new System.Windows.Forms.TextBox();
+            txtCodLote = new System.Windows.Forms.TextBox();
+            txtCantidad = new System.Windows.Forms.TextBox();
             cboxCodigoProd = new System.Windows.Forms.ComboBox();
             btnModificarLote = new System.Windows.Forms.Button();
-            listExistencias = new System.Windows.Forms.ListView();
-            listVencimientos = new System.Windows.Forms.ListView();
-            lblVencimientos = new System.Windows.Forms.Label();
-            lblExistencias = new System.Windows.Forms.Label();
-            gridLotes = new System.Windows.Forms.DataGridView();
+            dgvLotes = new System.Windows.Forms.DataGridView();
             btnBuscarLote = new System.Windows.Forms.Button();
             btnEliminarLote = new System.Windows.Forms.Button();
             lblRegistroLote = new System.Windows.Forms.Label();
             btnAgregarLote = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)gridLotes).BeginInit();
+            lblPrecioLote = new System.Windows.Forms.Label();
+            txtPrecioLote = new System.Windows.Forms.TextBox();
+            label1 = new System.Windows.Forms.Label();
+            label2 = new System.Windows.Forms.Label();
+            dtpFechaFabricacion = new System.Windows.Forms.DateTimePicker();
+            dtpFechaVencimiento = new System.Windows.Forms.DateTimePicker();
+            label3 = new System.Windows.Forms.Label();
+            label4 = new System.Windows.Forms.Label();
+            txtPrecioCompra = new System.Windows.Forms.TextBox();
+            txtPrecioVenta = new System.Windows.Forms.TextBox();
+            lblCantidadBusqueda = new System.Windows.Forms.Label();
+            btnLimpiarBusqueda = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)dgvLotes).BeginInit();
             SuspendLayout();
             // 
             // lblCodigoLote
             // 
             lblCodigoLote.AutoSize = true;
-            lblCodigoLote.Location = new System.Drawing.Point(54, 53);
+            lblCodigoLote.Location = new System.Drawing.Point(54, 50);
             lblCodigoLote.Name = "lblCodigoLote";
             lblCodigoLote.Size = new System.Drawing.Size(88, 15);
             lblCodigoLote.TabIndex = 0;
@@ -59,7 +67,7 @@
             // lblCodigoProducto
             // 
             lblCodigoProducto.AutoSize = true;
-            lblCodigoProducto.Location = new System.Drawing.Point(54, 88);
+            lblCodigoProducto.Location = new System.Drawing.Point(54, 85);
             lblCodigoProducto.Name = "lblCodigoProducto";
             lblCodigoProducto.Size = new System.Drawing.Size(117, 15);
             lblCodigoProducto.TabIndex = 1;
@@ -68,32 +76,32 @@
             // lblCantidadLote
             // 
             lblCantidadLote.AutoSize = true;
-            lblCantidadLote.Location = new System.Drawing.Point(55, 122);
+            lblCantidadLote.Location = new System.Drawing.Point(54, 119);
             lblCantidadLote.Name = "lblCantidadLote";
             lblCantidadLote.Size = new System.Drawing.Size(55, 15);
             lblCantidadLote.TabIndex = 2;
             lblCantidadLote.Text = "Cantidad";
             // 
-            // textBox1
+            // txtCodLote
             // 
-            textBox1.Location = new System.Drawing.Point(196, 50);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new System.Drawing.Size(194, 23);
-            textBox1.TabIndex = 3;
+            txtCodLote.Location = new System.Drawing.Point(196, 47);
+            txtCodLote.Name = "txtCodLote";
+            txtCodLote.Size = new System.Drawing.Size(141, 23);
+            txtCodLote.TabIndex = 3;
             // 
-            // textBox2
+            // txtCantidad
             // 
-            textBox2.Location = new System.Drawing.Point(196, 119);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new System.Drawing.Size(194, 23);
-            textBox2.TabIndex = 4;
+            txtCantidad.Location = new System.Drawing.Point(196, 116);
+            txtCantidad.Name = "txtCantidad";
+            txtCantidad.Size = new System.Drawing.Size(141, 23);
+            txtCantidad.TabIndex = 4;
             // 
             // cboxCodigoProd
             // 
             cboxCodigoProd.FormattingEnabled = true;
-            cboxCodigoProd.Location = new System.Drawing.Point(196, 85);
+            cboxCodigoProd.Location = new System.Drawing.Point(196, 82);
             cboxCodigoProd.Name = "cboxCodigoProd";
-            cboxCodigoProd.Size = new System.Drawing.Size(194, 23);
+            cboxCodigoProd.Size = new System.Drawing.Size(141, 23);
             cboxCodigoProd.TabIndex = 5;
             // 
             // btnModificarLote
@@ -101,80 +109,48 @@
             btnModificarLote.FlatAppearance.BorderSize = 0;
             btnModificarLote.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnModificarLote.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            btnModificarLote.Location = new System.Drawing.Point(45, 171);
+            btnModificarLote.Location = new System.Drawing.Point(556, 403);
             btnModificarLote.Name = "btnModificarLote";
             btnModificarLote.Size = new System.Drawing.Size(102, 36);
             btnModificarLote.TabIndex = 6;
             btnModificarLote.Text = "Modificar";
             btnModificarLote.UseVisualStyleBackColor = true;
+            btnModificarLote.Click += btnModificarLote_Click;
             // 
-            // listExistencias
+            // dgvLotes
             // 
-            listExistencias.Location = new System.Drawing.Point(558, 55);
-            listExistencias.Name = "listExistencias";
-            listExistencias.Size = new System.Drawing.Size(271, 169);
-            listExistencias.TabIndex = 7;
-            listExistencias.UseCompatibleStateImageBehavior = false;
-            // 
-            // listVencimientos
-            // 
-            listVencimientos.Location = new System.Drawing.Point(558, 284);
-            listVencimientos.Name = "listVencimientos";
-            listVencimientos.Size = new System.Drawing.Size(271, 169);
-            listVencimientos.TabIndex = 8;
-            listVencimientos.UseCompatibleStateImageBehavior = false;
-            // 
-            // lblVencimientos
-            // 
-            lblVencimientos.AutoSize = true;
-            lblVencimientos.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            lblVencimientos.Location = new System.Drawing.Point(558, 248);
-            lblVencimientos.Name = "lblVencimientos";
-            lblVencimientos.Size = new System.Drawing.Size(84, 17);
-            lblVencimientos.TabIndex = 9;
-            lblVencimientos.Text = "Vencimientos";
-            // 
-            // lblExistencias
-            // 
-            lblExistencias.AutoSize = true;
-            lblExistencias.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            lblExistencias.Location = new System.Drawing.Point(558, 20);
-            lblExistencias.Name = "lblExistencias";
-            lblExistencias.Size = new System.Drawing.Size(70, 17);
-            lblExistencias.TabIndex = 10;
-            lblExistencias.Text = "Existencias";
-            // 
-            // gridLotes
-            // 
-            gridLotes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridLotes.Location = new System.Drawing.Point(45, 219);
-            gridLotes.Name = "gridLotes";
-            gridLotes.Size = new System.Drawing.Size(442, 234);
-            gridLotes.TabIndex = 11;
+            dgvLotes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvLotes.Location = new System.Drawing.Point(387, 47);
+            dgvLotes.Name = "dgvLotes";
+            dgvLotes.Size = new System.Drawing.Size(442, 337);
+            dgvLotes.TabIndex = 11;
+            dgvLotes.SelectionChanged += dgvLotes_SelectionChanged;
             // 
             // btnBuscarLote
             // 
             btnBuscarLote.FlatAppearance.BorderSize = 0;
             btnBuscarLote.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnBuscarLote.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            btnBuscarLote.Location = new System.Drawing.Point(219, 171);
+            btnBuscarLote.Location = new System.Drawing.Point(387, 403);
             btnBuscarLote.Name = "btnBuscarLote";
             btnBuscarLote.Size = new System.Drawing.Size(102, 36);
             btnBuscarLote.TabIndex = 12;
             btnBuscarLote.Text = "Buscar por ID";
             btnBuscarLote.UseVisualStyleBackColor = true;
+            btnBuscarLote.Click += btnBuscarLote_Click;
             // 
             // btnEliminarLote
             // 
             btnEliminarLote.FlatAppearance.BorderSize = 0;
             btnEliminarLote.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnEliminarLote.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            btnEliminarLote.Location = new System.Drawing.Point(385, 171);
+            btnEliminarLote.Location = new System.Drawing.Point(727, 403);
             btnEliminarLote.Name = "btnEliminarLote";
             btnEliminarLote.Size = new System.Drawing.Size(102, 36);
             btnEliminarLote.TabIndex = 13;
             btnEliminarLote.Text = "Eliminar";
             btnEliminarLote.UseVisualStyleBackColor = true;
+            btnEliminarLote.Click += btnEliminarLote_Click;
             // 
             // lblRegistroLote
             // 
@@ -191,12 +167,111 @@
             btnAgregarLote.FlatAppearance.BorderSize = 0;
             btnAgregarLote.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnAgregarLote.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            btnAgregarLote.Location = new System.Drawing.Point(420, 70);
+            btnAgregarLote.Location = new System.Drawing.Point(217, 329);
             btnAgregarLote.Name = "btnAgregarLote";
-            btnAgregarLote.Size = new System.Drawing.Size(100, 49);
+            btnAgregarLote.Size = new System.Drawing.Size(100, 36);
             btnAgregarLote.TabIndex = 15;
             btnAgregarLote.Text = "Agregar Lote";
             btnAgregarLote.UseVisualStyleBackColor = true;
+            btnAgregarLote.Click += btnAgregarLote_Click;
+            // 
+            // lblPrecioLote
+            // 
+            lblPrecioLote.AutoSize = true;
+            lblPrecioLote.Location = new System.Drawing.Point(55, 150);
+            lblPrecioLote.Name = "lblPrecioLote";
+            lblPrecioLote.Size = new System.Drawing.Size(40, 15);
+            lblPrecioLote.TabIndex = 16;
+            lblPrecioLote.Text = "Precio";
+            // 
+            // txtPrecioLote
+            // 
+            txtPrecioLote.Location = new System.Drawing.Point(196, 147);
+            txtPrecioLote.Name = "txtPrecioLote";
+            txtPrecioLote.Size = new System.Drawing.Size(141, 23);
+            txtPrecioLote.TabIndex = 17;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(54, 182);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(118, 15);
+            label1.TabIndex = 18;
+            label1.Text = "Fecha de Fabricación";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(54, 220);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(123, 15);
+            label2.TabIndex = 19;
+            label2.Text = "Fecha de Vencimiento";
+            // 
+            // dtpFechaFabricacion
+            // 
+            dtpFechaFabricacion.Location = new System.Drawing.Point(196, 182);
+            dtpFechaFabricacion.Name = "dtpFechaFabricacion";
+            dtpFechaFabricacion.Size = new System.Drawing.Size(141, 23);
+            dtpFechaFabricacion.TabIndex = 20;
+            // 
+            // dtpFechaVencimiento
+            // 
+            dtpFechaVencimiento.Location = new System.Drawing.Point(196, 216);
+            dtpFechaVencimiento.Name = "dtpFechaVencimiento";
+            dtpFechaVencimiento.Size = new System.Drawing.Size(141, 23);
+            dtpFechaVencimiento.TabIndex = 21;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new System.Drawing.Point(54, 254);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(102, 15);
+            label3.TabIndex = 22;
+            label3.Text = "Precio de Compra";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new System.Drawing.Point(54, 289);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(88, 15);
+            label4.TabIndex = 23;
+            label4.Text = "Precio de Venta";
+            // 
+            // txtPrecioCompra
+            // 
+            txtPrecioCompra.Location = new System.Drawing.Point(196, 251);
+            txtPrecioCompra.Name = "txtPrecioCompra";
+            txtPrecioCompra.Size = new System.Drawing.Size(141, 23);
+            txtPrecioCompra.TabIndex = 24;
+            // 
+            // txtPrecioVenta
+            // 
+            txtPrecioVenta.Location = new System.Drawing.Point(196, 286);
+            txtPrecioVenta.Name = "txtPrecioVenta";
+            txtPrecioVenta.Size = new System.Drawing.Size(141, 23);
+            txtPrecioVenta.TabIndex = 25;
+            // 
+            // lblCantidadBusqueda
+            // 
+            lblCantidadBusqueda.AutoSize = true;
+            lblCantidadBusqueda.Location = new System.Drawing.Point(387, 20);
+            lblCantidadBusqueda.Name = "lblCantidadBusqueda";
+            lblCantidadBusqueda.Size = new System.Drawing.Size(38, 15);
+            lblCantidadBusqueda.TabIndex = 26;
+            lblCantidadBusqueda.Text = "label5";
+            // 
+            // btnLimpiarBusqueda
+            // 
+            btnLimpiarBusqueda.Location = new System.Drawing.Point(754, 16);
+            btnLimpiarBusqueda.Name = "btnLimpiarBusqueda";
+            btnLimpiarBusqueda.Size = new System.Drawing.Size(75, 23);
+            btnLimpiarBusqueda.TabIndex = 27;
+            btnLimpiarBusqueda.UseVisualStyleBackColor = true;
+            btnLimpiarBusqueda.Click += btnLimpiarBusqueda_Click;
             // 
             // InventarioForm
             // 
@@ -204,19 +279,27 @@
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             BackColor = System.Drawing.SystemColors.ControlLightLight;
             ClientSize = new System.Drawing.Size(841, 465);
+            Controls.Add(btnLimpiarBusqueda);
+            Controls.Add(lblCantidadBusqueda);
+            Controls.Add(txtPrecioVenta);
+            Controls.Add(txtPrecioCompra);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(dtpFechaVencimiento);
+            Controls.Add(dtpFechaFabricacion);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(txtPrecioLote);
+            Controls.Add(lblPrecioLote);
             Controls.Add(btnAgregarLote);
             Controls.Add(lblRegistroLote);
             Controls.Add(btnEliminarLote);
             Controls.Add(btnBuscarLote);
-            Controls.Add(gridLotes);
-            Controls.Add(lblExistencias);
-            Controls.Add(lblVencimientos);
-            Controls.Add(listVencimientos);
-            Controls.Add(listExistencias);
+            Controls.Add(dgvLotes);
             Controls.Add(btnModificarLote);
             Controls.Add(cboxCodigoProd);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
+            Controls.Add(txtCantidad);
+            Controls.Add(txtCodLote);
             Controls.Add(lblCantidadLote);
             Controls.Add(lblCodigoProducto);
             Controls.Add(lblCodigoLote);
@@ -224,7 +307,7 @@
             Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             Name = "InventarioForm";
             Text = "InventarioForm";
-            ((System.ComponentModel.ISupportInitialize)gridLotes).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvLotes).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -235,18 +318,26 @@
         private System.Windows.Forms.Label lblCodigoLote;
         private System.Windows.Forms.Label lblCodigoProducto;
         private System.Windows.Forms.Label lblCantidadLote;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox txtCodLote;
+        private System.Windows.Forms.TextBox txtCantidad;
         private System.Windows.Forms.ComboBox cboxCodigoProd;
         private System.Windows.Forms.Button btnModificarLote;
-        private System.Windows.Forms.ListView listExistencias;
-        private System.Windows.Forms.ListView listVencimientos;
-        private System.Windows.Forms.Label lblVencimientos;
-        private System.Windows.Forms.Label lblExistencias;
-        private System.Windows.Forms.DataGridView gridLotes;
+        private System.Windows.Forms.DataGridView dgvLotes;
         private System.Windows.Forms.Button btnBuscarLote;
         private System.Windows.Forms.Button btnEliminarLote;
         private System.Windows.Forms.Label lblRegistroLote;
         private System.Windows.Forms.Button btnAgregarLote;
+        private System.Windows.Forms.Label lblPrecioLote;
+        private System.Windows.Forms.TextBox txtPrecioLote;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.DateTimePicker dtpFechaFabricacion;
+        private System.Windows.Forms.DateTimePicker dtpFechaVencimiento;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox txtPrecioCompra;
+        private System.Windows.Forms.TextBox txtPrecioVenta;
+        private System.Windows.Forms.Label lblCantidadBusqueda;
+        private System.Windows.Forms.Button btnLimpiarBusqueda;
     }
 }
