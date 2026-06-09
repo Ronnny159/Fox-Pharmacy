@@ -51,6 +51,7 @@
             btnGenerarReporte.TabIndex = 17;
             btnGenerarReporte.Text = "Generar";
             btnGenerarReporte.UseVisualStyleBackColor = true;
+            btnGenerarReporte.Click += btnGenerarReporte_Click_1;
             // 
             // gridReporte
             // 
@@ -66,6 +67,8 @@
             txtFechaFinal.Name = "txtFechaFinal";
             txtFechaFinal.Size = new System.Drawing.Size(115, 23);
             txtFechaFinal.TabIndex = 15;
+            txtFechaFinal.Enter += txtFechaFinal_Enter;
+            txtFechaFinal.Leave += txtFechaFinal_Leave;
             // 
             // txtFechaInicio
             // 
@@ -73,6 +76,8 @@
             txtFechaInicio.Name = "txtFechaInicio";
             txtFechaInicio.Size = new System.Drawing.Size(115, 23);
             txtFechaInicio.TabIndex = 14;
+            txtFechaInicio.Enter += txtFechaInicio_Enter;
+            txtFechaInicio.Leave += txtFechaInicio_Leave;
             // 
             // label4
             // 
@@ -109,6 +114,7 @@
             cboxTipoReporte.Name = "cboxTipoReporte";
             cboxTipoReporte.Size = new System.Drawing.Size(164, 23);
             cboxTipoReporte.TabIndex = 10;
+            cboxTipoReporte.SelectedIndexChanged += cboxTipoReporte_SelectedIndexChanged_1;
             // 
             // label1
             // 

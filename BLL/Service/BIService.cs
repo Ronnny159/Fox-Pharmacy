@@ -11,35 +11,91 @@ public class BIService : IBIService
     private readonly IDetalleVentaDAO _detalleVentaDAO;
     private readonly IProductoDAO _productoDAO;
     private readonly ILoteDAO _loteDAO;
+    private readonly IParametroService _parametroService;  // ✅ Agregar esto
 
-    public BIService(IVentaDAO ventaDAO, IDetalleVentaDAO detalleVentaDAO, IProductoDAO productoDAO, ILoteDAO loteDAO)
+    public BIService(
+        IVentaDAO ventaDAO,
+        IDetalleVentaDAO detalleVentaDAO,
+        IProductoDAO productoDAO,
+        ILoteDAO loteDAO,
+        IParametroService parametroService)  // ✅ Agregar parametroService
     {
-        _ventaDAO = ventaDAO; _detalleVentaDAO = detalleVentaDAO; _productoDAO = productoDAO; _loteDAO = loteDAO;
+        _ventaDAO = ventaDAO;
+        _detalleVentaDAO = detalleVentaDAO;
+        _productoDAO = productoDAO;
+        _loteDAO = loteDAO;
+        _parametroService = parametroService;  // ✅ Asignar
     }
 
     public ResultadoOperacion ObtenerTopProductos(int top = 10, string orden = "MAYOR")
     {
         try
         {
+            // ✅ Depuración
+            System.Diagnostics.Debug.WriteLine("=== INICIO ObtenerTopProductos ===");
+
             if (top <= 0) return ResultadoOperacion.Fallo("'top' debe ser mayor a cero.");
             var ordenNorm = orden.Trim().ToUpper();
             if (ordenNorm != "MAYOR" && ordenNorm != "MENOR") return ResultadoOperacion.Fallo("'orden' solo acepta 'MAYOR' o 'MENOR'.");
 
-            var desde = DateTime.Today.AddYears(-1); var hasta = DateTime.Today;
+            var desde = DateTime.Today.AddYears(-1);
+            var hasta = DateTime.Today;
+
+            // ✅ Depuración
+            System.Diagnostics.Debug.WriteLine($"Consultando ventas desde {desde} hasta {hasta}");
+
             var ventas = _ventaDAO.ObtenerPorRangoFechas(desde, hasta).Where(v => v.Estado == 'A').ToList();
-            if (ventas.Count == 0) return ResultadoOperacion.Exito("No hay ventas en el último año.", new List<object>());
+
+            // ✅ Depuración
+            System.Diagnostics.Debug.WriteLine($"Ventas encontradas: {ventas.Count}");
+
+            if (ventas.Count == 0)
+                return ResultadoOperacion.Exito("No hay ventas en el último año.", new List<object>());
 
             var detallesPorProducto = ventas.SelectMany(v => _detalleVentaDAO.ObtenerPorVenta(v.IdVenta))
                 .GroupBy(d => d.IdProducto).Where(g => g.Key > 0)
-                .Select(g => new { ProductoId = g.Key, TotalUnidades = g.Sum(d => d.Cantidad), TotalIngresos = g.Sum(d => d.Subtotal), NumTransacciones = g.Select(d => d.IdVenta).Distinct().Count() });
+                .Select(g => new {
+                    ProductoId = g.Key,
+                    TotalUnidades = g.Sum(d => d.Cantidad),
+                    TotalIngresos = g.Sum(d => d.Subtotal),
+                    NumTransacciones = g.Select(d => d.IdVenta).Distinct().Count()
+                }).ToList();
 
-            var ranking = ordenNorm == "MAYOR" ? detallesPorProducto.OrderByDescending(p => p.TotalUnidades).Take(top) : detallesPorProducto.OrderBy(p => p.TotalUnidades).Take(top);
+            // ✅ Depuración
+            System.Diagnostics.Debug.WriteLine($"Productos con detalles: {detallesPorProducto.Count}");
 
-            var resultado = ranking.Select(r => { var p = _productoDAO.ObtenerPorId(r.ProductoId); return new { r.ProductoId, CodigoProducto = p?.Codigo ?? "N/A", NombreProducto = p?.Nombre ?? "Desconocido", r.TotalUnidades, TotalIngresos = Math.Round(r.TotalIngresos, 2), r.NumTransacciones, Clasificacion = ordenNorm == "MAYOR" ? "Alta rotación" : "Baja rotación" }; }).ToList();
+            var ranking = ordenNorm == "MAYOR"
+                ? detallesPorProducto.OrderByDescending(p => p.TotalUnidades).Take(top)
+                : detallesPorProducto.OrderBy(p => p.TotalUnidades).Take(top);
+
+            var resultado = ranking.Select(r => {
+                var p = _productoDAO.ObtenerPorId(r.ProductoId);
+                return new
+                {
+                    r.ProductoId,
+                    CodigoProducto = p?.Codigo ?? "N/A",
+                    NombreProducto = p?.Nombre ?? "Desconocido",
+                    r.TotalUnidades,
+                    TotalIngresos = Math.Round(r.TotalIngresos, 2),
+                    r.NumTransacciones,
+                    Clasificacion = ordenNorm == "MAYOR" ? "Alta rotación" : "Baja rotación"
+                };
+            }).ToList();
+
+            // ✅ Depuración
+            System.Diagnostics.Debug.WriteLine($"Resultado final: {resultado.Count} productos");
+            foreach (var r in resultado)
+            {
+                System.Diagnostics.Debug.WriteLine($"Producto: {r.CodigoProducto} - {r.NombreProducto} - Unidades: {r.TotalUnidades}");
+            }
 
             return ResultadoOperacion.Exito($"Top {top} productos con {(ordenNorm == "MAYOR" ? "mayor" : "menor")} rotación.", resultado);
         }
-        catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"ERROR: {ex.Message}");
+            return ResultadoOperacion.Fallo(ex);
+        }
     }
 
     public ResultadoOperacion ObtenerResumenVentas(DateTime desde, DateTime hasta)
@@ -101,5 +157,24 @@ public class BIService : IBIService
             return ResultadoOperacion.Exito("Resumen de inventario generado.", resumen);
         }
         catch (Exception ex) { return ResultadoOperacion.Fallo(ex); }
+    }
+
+    public ResultadoOperacion ObtenerParametrosSistema()
+    {
+        try
+        {
+            var resultado = new
+            {
+                DescuentoGeneral = _parametroService.ObtenerPorcentajeDescuentoVencimiento(),
+                DiasVentanaCritica = _parametroService.ObtenerDiasVentanaCritica(),
+                UmbralAlertaInflacion = _parametroService.ObtenerUmbralAlertaInflacion()
+            };
+
+            return ResultadoOperacion.Exito("Parámetros del sistema obtenidos correctamente.", resultado);
+        }
+        catch (Exception ex)
+        {
+            return ResultadoOperacion.Fallo($"Error al obtener parámetros: {ex.Message}");
+        }
     }
 }

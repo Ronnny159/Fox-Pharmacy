@@ -12,4 +12,5 @@ public interface IBIService
     ResultadoOperacion ObtenerResumenVentas(DateTime desde, DateTime hasta);
     ResultadoOperacion ObtenerProductosPorVencer(int dias = 30);
     ResultadoOperacion ObtenerResumenInventario();
+    ResultadoOperacion ObtenerParametrosSistema();
 }
