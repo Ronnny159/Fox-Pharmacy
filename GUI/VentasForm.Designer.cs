@@ -54,6 +54,7 @@
             listCarrito.Name = "listCarrito";
             listCarrito.Size = new System.Drawing.Size(426, 319);
             listCarrito.TabIndex = 0;
+            listCarrito.SelectedIndexChanged += listCarrito_SelectedIndexChanged_1;
             // 
             // lblCarrito
             // 
@@ -81,6 +82,7 @@
             txtBuscarCodigo.Name = "txtBuscarCodigo";
             txtBuscarCodigo.Size = new System.Drawing.Size(190, 23);
             txtBuscarCodigo.TabIndex = 3;
+            txtBuscarCodigo.TextChanged += txtBuscarCodigo_TextChanged_1;
             // 
             // btnBuscarCodigo
             // 
@@ -93,6 +95,7 @@
             btnBuscarCodigo.TabIndex = 4;
             btnBuscarCodigo.Text = "Buscar";
             btnBuscarCodigo.UseVisualStyleBackColor = true;
+            btnBuscarCodigo.Click += btnBuscarCodigo_Click_1;
             // 
             // txtBuscaNombre
             // 
@@ -100,6 +103,7 @@
             txtBuscaNombre.Name = "txtBuscaNombre";
             txtBuscaNombre.Size = new System.Drawing.Size(190, 23);
             txtBuscaNombre.TabIndex = 5;
+            txtBuscaNombre.TextChanged += txtBuscaNombre_TextChanged_1;
             // 
             // btnBuscarNombre
             // 
@@ -112,6 +116,7 @@
             btnBuscarNombre.TabIndex = 7;
             btnBuscarNombre.Text = "Buscar";
             btnBuscarNombre.UseVisualStyleBackColor = true;
+            btnBuscarNombre.Click += btnBuscarNombre_Click_1;
             // 
             // label3
             // 
@@ -139,6 +144,7 @@
             listBusqueda.Name = "listBusqueda";
             listBusqueda.Size = new System.Drawing.Size(302, 154);
             listBusqueda.TabIndex = 12;
+            listBusqueda.SelectedIndexChanged += listBusqueda_SelectedIndexChanged_1;
             // 
             // lblTablaProductos
             // 
@@ -161,6 +167,7 @@
             btnAgregarProd.TabIndex = 14;
             btnAgregarProd.Text = "Agregar";
             btnAgregarProd.UseVisualStyleBackColor = true;
+            btnAgregarProd.Click += btnAgregarProd_Click_1;
             // 
             // btnQuitarProd
             // 
@@ -173,6 +180,7 @@
             btnQuitarProd.TabIndex = 15;
             btnQuitarProd.Text = "Quitar";
             btnQuitarProd.UseVisualStyleBackColor = true;
+            btnQuitarProd.Click += btnQuitarProd_Click_1;
             // 
             // btnVaciarCarrito
             // 
@@ -185,6 +193,7 @@
             btnVaciarCarrito.TabIndex = 16;
             btnVaciarCarrito.Text = "Vaciar Carro";
             btnVaciarCarrito.UseVisualStyleBackColor = true;
+            btnVaciarCarrito.Click += btnVaciarCarrito_Click_1;
             // 
             // btnCompletarVenta
             // 
@@ -197,6 +206,7 @@
             btnCompletarVenta.TabIndex = 17;
             btnCompletarVenta.Text = "Terminar Venta";
             btnCompletarVenta.UseVisualStyleBackColor = true;
+            btnCompletarVenta.Click += btnCompletarVenta_Click_1;
             // 
             // btnAsignarCliente
             // 
@@ -209,6 +219,7 @@
             btnAsignarCliente.TabIndex = 18;
             btnAsignarCliente.Text = "Asignar Venta";
             btnAsignarCliente.UseVisualStyleBackColor = true;
+            btnAsignarCliente.Click += btnAsignarCliente_Click_1;
             // 
             // VentasForm
             // 

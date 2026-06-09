@@ -82,53 +82,28 @@ namespace GUI
                     return;
                 }
 
+                // ✅ Extraer IdUsuario con reflexión
                 var datos = resultado.Datos;
-
                 var propiedad = datos.GetType().GetProperty("IdUsuario");
 
                 if (propiedad == null)
                 {
-                    MessageBox.Show("No se encontró IdUsuario");
+                    MessageBox.Show("No se encontró IdUsuario en los datos de autenticación.",
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
                 int usuarioId = (int)propiedad.GetValue(datos);
 
-                // Crear nuevo scope para resolver MainForm (evita dispose del scope actual)
-                var mainForm = Program.ServiceProvider
-                    .CreateScope()
-                    .ServiceProvider
-                    .GetRequiredService < MainForm > ();
-
-                mainForm.SetUsuarioId(usuarioId);
+                // ✅ Crear MainForm usando el ServiceProvider de Program
+                var mainForm = new MainForm(Program.ServiceProvider, usuarioId);
 
                 mainForm.Show();
                 this.Hide();
             }
-            catch (Oracle.ManagedDataAccess.Client.OracleException ex) when (ex.Number == 1017)
-            {
-                MessageBox.Show(
-                    "Error ORA-01017: Usuario o contraseña de Oracle incorrectos.\n\n" +
-                    "Verifique:\n" +
-                    "1. Que ejecutó el Script 01 como SYSDBA\n" +
-                    "2. Que el usuario PHARMA_USER existe en la base de datos\n" +
-                    "3. Que App.config tiene: User Id=PHARMA_USER;Password=Pharma123\n" +
-                    "4. Que el SERVICE_NAME coincide con su PDB (XEPDB1 u ORCLPDB1)",
-                    "Error de conexión a Oracle", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (Oracle.ManagedDataAccess.Client.OracleException ex) when (ex.Number == 12541 || ex.Number == 12543)
-            {
-                MessageBox.Show(
-                    "Error ORA-" + ex.Number + ": No se puede conectar al servidor Oracle.\n\n" +
-                    "Verifique:\n" +
-                    "1. Que el servicio OracleServiceXE (o OracleOraDB...) está iniciado\n" +
-                    "2. Que el listener de Oracle está activo (lsnrctl status)\n" +
-                    "3. Que el HOST y PORT en App.config son correctos",
-                    "Servidor Oracle no disponible", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error inesperado: {ex.Message}\n\n{ex.StackTrace}", "Error",
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

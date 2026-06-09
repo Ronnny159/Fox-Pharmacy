@@ -1,4 +1,5 @@
 ﻿using BLL.Interfaces;
+using Entity;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -24,11 +25,12 @@ namespace GUI
         private readonly IServiceProvider _serviceProvider;
 
         [SupportedOSPlatform("windows")]
-        public MainForm(IServiceProvider serviceProvider)
+        public MainForm(IServiceProvider serviceProvider, int usuarioId)
         {
             InitializeComponent();
             _serviceProvider = serviceProvider;
             random = new Random();
+            _usuarioId = usuarioId;  // ✅ Guarda el ID
             btnCerrarFormHijo.Visible = false;
             this.Text = string.Empty;
             this.ControlBox = false;
@@ -39,6 +41,7 @@ namespace GUI
         public void SetUsuarioId(int usuarioId)
         {
             _usuarioId = usuarioId;
+            MessageBox.Show($"VentasForm recibió usuarioId: {_usuarioId}"); // ✅ Depuración
         }
 
         //Metodos y dlls
@@ -150,7 +153,9 @@ namespace GUI
         [SupportedOSPlatform("windows")]
         private void btnVentas_Click(object sender, EventArgs e)
         {
-            AbrirFormHijo(_serviceProvider.GetRequiredService<VentasForm>(), sender);
+            var ventasForm = _serviceProvider.GetRequiredService<VentasForm>();
+            ventasForm.SetUsuarioId(_usuarioId);  // ✅ Pasar el ID del usuario
+            AbrirFormHijo(ventasForm, sender);
         }
 
         [SupportedOSPlatform("windows")]

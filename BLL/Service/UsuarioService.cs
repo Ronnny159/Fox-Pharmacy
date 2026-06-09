@@ -107,8 +107,8 @@ public class UsuarioService : IUsuarioService
 
             var nuevoUsuario = new Usuario
             {
-                NombreUsuario = dto.NombreUsuario.ToLower().Trim(),
-                HashContrasena = CalcularHashSHA256(dto.Contrasena),
+                NombreUsuario = dto.NombreUsuario.Trim(),
+                HashContrasena = dto.Contrasena,
                 NombreCompleto = nombreCompleto,
                 Rol = dto.Rol,
                 DocumentoIdentidad = dto.DocumentoIdentidad.Trim(),

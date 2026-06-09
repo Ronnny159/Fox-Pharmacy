@@ -39,7 +39,7 @@ public class ProductoService : IProductoService
         try
         {
             if (string.IsNullOrWhiteSpace(codigo)) return ResultadoOperacion.Fallo("Código obligatorio.");
-            var producto = _productoDAO.ObtenerPorCodigo(codigo.Trim().ToUpper());
+            var producto = _productoDAO.ObtenerPorCodigo(codigo.Trim());
             if (producto is null) return ResultadoOperacion.Fallo($"Producto con código '{codigo}' no encontrado.");
             return ResultadoOperacion.Exito($"Producto '{producto.Nombre}' encontrado.", producto);
         }
