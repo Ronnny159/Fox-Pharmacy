@@ -39,8 +39,11 @@ namespace GUI
                 parametroDAO, historialParametroDAO, historialDescuentoDAO, productoDAO);
             _auditoriaService = new AuditoriaService(
                 historialParametroDAO, historialDescuentoDAO, ajusteDAO);
+
             CargarColores();
             ConfigurarDataGridView();
+            CargarValoresActuales();     // ✅ Mover aquí
+            CargarHistorial();           // ✅ Mover aquí
         }
 
         [SupportedOSPlatform("windows")]
@@ -56,12 +59,11 @@ namespace GUI
                     btn.FlatAppearance.BorderColor = Colores.ColorSecundario;
                 }
             }
-            
+
             lblTablaConfig.ForeColor = Colores.ColorPrimario;
             lblTituloConfig.ForeColor = Colores.ColorPrimario;
             btnGuardarCambios.BackColor = Colores.ColorSecundario;
             btnRestaurarCambios.BackColor = Colores.ColorSecundario;
-
         }
 
         [SupportedOSPlatform("windows")]
@@ -92,13 +94,19 @@ namespace GUI
             dgvHistorial.RowTemplate.Height = 25;
 
             dgvHistorial.AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke;
-        }
 
-        [SupportedOSPlatform("windows")]
-        private void ConfiguracionForm_Load(object sender, EventArgs e)
-        {
-            CargarValoresActuales();
-            CargarHistorial();
+            // ✅ Configurar también el nudDias si existe
+            if (nudDias != null)
+            {
+                nudDias.Minimum = 1;
+                nudDias.Maximum = 365;
+            }
+
+            if (nudDescuento != null)
+            {
+                nudDescuento.Minimum = 0;
+                nudDescuento.Maximum = 100;
+            }
         }
 
         [SupportedOSPlatform("windows")]
@@ -106,14 +114,20 @@ namespace GUI
         {
             try
             {
+                // Obtener valores actuales
                 decimal descuento = _parametroService.ObtenerPorcentajeDescuentoVencimiento();
                 int dias = _parametroService.ObtenerDiasVentanaCritica();
 
-                //lblDescuentoActual.Text = $"Descuento actual: {(descuento * 100):F0}%";
-                nudDescuento.Value = (int)(descuento * 100);
+                // Cargar en los controles
+                if (nudDescuento != null)
+                    nudDescuento.Value = (int)(descuento * 100);
 
-                //lblDiasActual.Text = $"Días ventana crítica actual: {dias} días";
-                nudDias.Value = dias;
+                if (nudDias != null)
+                    nudDias.Value = dias;
+
+                // ✅ Si quieres mostrar labels informativos, descomenta:
+                // lblDescuentoActual.Text = $"Descuento actual: {(descuento * 100):F0}%";
+                // lblDiasActual.Text = $"Días ventana crítica actual: {dias} días";
             }
             catch (Exception ex)
             {
@@ -127,28 +141,47 @@ namespace GUI
         {
             try
             {
-                var resultado = _auditoriaService.ObtenerHistorialParametros("PORCENTAJE_DESCUENTO_VENCIMIENTO");
+                var resultado = _auditoriaService.ObtenerTodoHistorialParametros();
 
                 if (resultado.Exitoso && resultado.Datos != null)
                 {
-                    dgvHistorial.DataSource = null;
-
                     var historial = (IEnumerable<object>)resultado.Datos;
-                    var datosFormateados = historial.Cast<dynamic>().Select(h => new
-                    {
-                        Fecha = ((string)h.FechaCambio),
-                        Anterior = ((string)h.ValorAnterior),
-                        Nuevo = ((string)h.ValorNuevo),
-                        Motivo = ((string)h.Motivo),
-                        Usuario = ((string)h.ModificadoPor ?? "Sistema")
-                    }).ToList();
 
-                    dgvHistorial.DataSource = datosFormateados;
+                    var tabla = new DataTable();
+                    tabla.Columns.Add("Fecha", typeof(string));
+                    tabla.Columns.Add("Parametro", typeof(string));
+                    tabla.Columns.Add("Anterior", typeof(string));
+                    tabla.Columns.Add("Nuevo", typeof(string));
+                    tabla.Columns.Add("Motivo", typeof(string));
+                    tabla.Columns.Add("Usuario", typeof(string));
+
+                    foreach (var item in historial)
+                    {
+                        var tipo = item.GetType();
+
+                        var fecha = tipo.GetProperty("FechaCambio")?.GetValue(item)?.ToString() ?? "";
+                        var clave = tipo.GetProperty("ClaveParametro")?.GetValue(item)?.ToString() ?? "";
+                        var anterior = tipo.GetProperty("ValorAnterior")?.GetValue(item)?.ToString() ?? "";
+                        var nuevo = tipo.GetProperty("ValorNuevo")?.GetValue(item)?.ToString() ?? "";
+                        var motivo = tipo.GetProperty("Motivo")?.GetValue(item)?.ToString() ?? "";
+                        var usuario = tipo.GetProperty("ModificadoPor")?.GetValue(item)?.ToString() ?? "Sistema";
+
+                        tabla.Rows.Add(fecha, clave, anterior, nuevo, motivo, usuario);
+                    }
+
+                    dgvHistorial.AutoGenerateColumns = true;  // ✅ Forzar generación de columnas
+                    dgvHistorial.DataSource = null;
+                    dgvHistorial.DataSource = tabla;
+                }
+                else
+                {
+                    dgvHistorial.DataSource = null;
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // Silencioso si no hay datos
+                MessageBox.Show($"Error: {ex.Message}");
+                dgvHistorial.DataSource = null;
             }
         }
 
@@ -165,20 +198,36 @@ namespace GUI
 
             try
             {
+                btnGuardarCambios.Enabled = false;
+                Cursor.Current = Cursors.WaitCursor;
+
                 decimal nuevoDescuento = nudDescuento.Value / 100m;
+                int nuevosDias = (int)nudDias.Value;
                 string ip = ObtenerIPLocal();
 
-                var resultado = _parametroService.ActualizarDescuentoGeneral(
+                // Actualizar descuento
+                var resultadoDescuento = _parametroService.ActualizarDescuentoGeneral(
                     nuevoDescuento, _usuarioId, txtMotivo.Text.Trim(), ip);
 
-                if (!resultado.Exitoso)
+                if (!resultadoDescuento.Exitoso)
                 {
-                    MessageBox.Show(resultado.Mensaje, "Error",
+                    MessageBox.Show(resultadoDescuento.Mensaje, "Error en descuento",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                MessageBox.Show(resultado.Mensaje, "Éxito",
+                // Actualizar días
+                var resultadoDias = _parametroService.ActualizarDiasVentanaCritica(
+                    nuevosDias, _usuarioId, txtMotivo.Text.Trim(), ip);
+
+                if (!resultadoDias.Exitoso)
+                {
+                    MessageBox.Show(resultadoDias.Mensaje, "Error en días",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                MessageBox.Show("Configuración actualizada correctamente.", "Éxito",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 txtMotivo.Clear();
@@ -189,6 +238,11 @@ namespace GUI
             {
                 MessageBox.Show($"Error al guardar: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnGuardarCambios.Enabled = true;
+                Cursor.Current = Cursors.Default;
             }
         }
 
@@ -212,6 +266,12 @@ namespace GUI
             {
                 return "127.0.0.1";
             }
+        }
+
+        // ✅ Limpiar cuando se hace clic en el formulario
+        private void ConfiguracionForm_Click(object sender, EventArgs e)
+        {
+            txtMotivo.Clear();
         }
     }
 }

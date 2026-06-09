@@ -124,4 +124,18 @@ public abstract class BaseDAO
         string valor = reader.GetString(ordinal);
         return string.IsNullOrEmpty(valor) ? ' ' : valor[0];
     }
+
+    protected void EjecutarProcedimientoConOut(
+    string nombreProcedimiento,
+    Action<OracleCommand> configurarParametros,
+    Action<OracleCommand> leerSalidas)
+    {
+        using var conexion = ObtenerConexion();
+        using var comando = new OracleCommand(nombreProcedimiento, conexion);
+        comando.CommandType = CommandType.StoredProcedure;
+        configurarParametros(comando);
+        comando.ExecuteNonQuery();
+        leerSalidas(comando);
+
+    }
 }

@@ -175,6 +175,8 @@ namespace GUI
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
+            CargarTodosLosClientes();
         }
 
         private void btnBuscarCliente_Click(object sender, EventArgs e)

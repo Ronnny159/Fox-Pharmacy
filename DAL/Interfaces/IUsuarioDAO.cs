@@ -1,6 +1,6 @@
 using Entity;
 using System.Collections.Generic;
-using System.Linq; 
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -16,5 +16,8 @@ public interface IUsuarioDAO
     Usuario? ObtenerPorDocumento(string documento);
     IEnumerable<Usuario> ObtenerTodos();
     void Insertar(Usuario usuario);
-    void Actualizar(Usuario usuario);
+    void Actualizar(Usuario usuario, int idAdministrador);
+    void CambiarEstado(int idUsuario, char nuevoEstado, int idAdministrador);
+    void ResetearContrasena(int idUsuario, string passwordNueva, int idAdministrador);
+
 }

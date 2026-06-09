@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UsuariosForm));
             lblRegistrarUsuario = new System.Windows.Forms.Label();
             dgvUsuarios = new System.Windows.Forms.DataGridView();
             lblTablaUsuarios = new System.Windows.Forms.Label();
@@ -51,6 +52,7 @@
             btnEditarUsuario = new System.Windows.Forms.Button();
             btnActivarUsuario = new System.Windows.Forms.Button();
             btnResetearContraseña = new System.Windows.Forms.Button();
+            btnRefrescar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             SuspendLayout();
             // 
@@ -71,6 +73,8 @@
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.Size = new System.Drawing.Size(420, 335);
             dgvUsuarios.TabIndex = 1;
+            dgvUsuarios.CellContentClick += dgvUsuarios_CellContentClick_1;
+            dgvUsuarios.CellDoubleClick += dgvUsuarios_CellDoubleClick_1;
             // 
             // lblTablaUsuarios
             // 
@@ -204,6 +208,7 @@
             btnRegistrarUsuario.TabIndex = 36;
             btnRegistrarUsuario.Text = "Registrar";
             btnRegistrarUsuario.UseVisualStyleBackColor = true;
+            btnRegistrarUsuario.Click += btnRegistrarUsuario_Click;
             // 
             // label10
             // 
@@ -232,6 +237,7 @@
             btnEditarUsuario.TabIndex = 39;
             btnEditarUsuario.Text = "Editar";
             btnEditarUsuario.UseVisualStyleBackColor = true;
+            btnEditarUsuario.Click += btnEditarUsuario_Click;
             // 
             // btnActivarUsuario
             // 
@@ -243,6 +249,7 @@
             btnActivarUsuario.TabIndex = 40;
             btnActivarUsuario.Text = "Activar Usuario";
             btnActivarUsuario.UseVisualStyleBackColor = true;
+            btnActivarUsuario.Click += btnActivarUsuario_Click;
             // 
             // btnResetearContraseña
             // 
@@ -254,6 +261,19 @@
             btnResetearContraseña.TabIndex = 41;
             btnResetearContraseña.Text = "Resetear Contraseña";
             btnResetearContraseña.UseVisualStyleBackColor = true;
+            btnResetearContraseña.Click += btnResetearContraseña_Click;
+            // 
+            // btnRefrescar
+            // 
+            btnRefrescar.FlatAppearance.BorderSize = 0;
+            btnRefrescar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnRefrescar.Image = (System.Drawing.Image)resources.GetObject("btnRefrescar.Image");
+            btnRefrescar.Location = new System.Drawing.Point(797, 20);
+            btnRefrescar.Name = "btnRefrescar";
+            btnRefrescar.Size = new System.Drawing.Size(22, 23);
+            btnRefrescar.TabIndex = 42;
+            btnRefrescar.UseVisualStyleBackColor = true;
+            btnRefrescar.Click += btnRefrescar_Click_1;
             // 
             // UsuariosForm
             // 
@@ -261,6 +281,7 @@
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             BackColor = System.Drawing.SystemColors.ControlLightLight;
             ClientSize = new System.Drawing.Size(860, 470);
+            Controls.Add(btnRefrescar);
             Controls.Add(btnResetearContraseña);
             Controls.Add(btnActivarUsuario);
             Controls.Add(btnEditarUsuario);
@@ -318,5 +339,6 @@
         private System.Windows.Forms.Button btnEditarUsuario;
         private System.Windows.Forms.Button btnActivarUsuario;
         private System.Windows.Forms.Button btnResetearContraseña;
+        private System.Windows.Forms.Button btnRefrescar;
     }
 }

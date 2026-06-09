@@ -14,4 +14,6 @@ public interface IParametroService
     string ObtenerParametro(string clave);
     ResultadoOperacion ActualizarDescuentoGeneral(decimal nuevoPorcentaje, int usuarioId, string motivo, string? ip = null);
     ResultadoOperacion ActualizarDescuentoProducto(int productoId, decimal? descuento, int usuarioId, string motivo, string? ip = null);
+
+    ResultadoOperacion ActualizarDiasVentanaCritica(int nuevosDias, int usuarioId, string motivo, string? ip = null);
 }

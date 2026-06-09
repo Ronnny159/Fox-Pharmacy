@@ -44,11 +44,6 @@
             nudDescuento = new System.Windows.Forms.NumericUpDown();
             nudDias = new System.Windows.Forms.NumericUpDown();
             dgvHistorial = new System.Windows.Forms.DataGridView();
-            fechaCreacionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            valorAnteriorDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            valorNuevoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            motivoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            idUsuarioDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             historialParametroBindingSource = new System.Windows.Forms.BindingSource(components);
             ((System.ComponentModel.ISupportInitialize)nudDescuento).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudDias).BeginInit();
@@ -183,48 +178,12 @@
             dgvHistorial.AllowUserToDeleteRows = false;
             dgvHistorial.AutoGenerateColumns = false;
             dgvHistorial.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHistorial.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { fechaCreacionDataGridViewTextBoxColumn, valorAnteriorDataGridViewTextBoxColumn, valorNuevoDataGridViewTextBoxColumn, motivoDataGridViewTextBoxColumn, idUsuarioDataGridViewTextBoxColumn });
             dgvHistorial.DataSource = historialParametroBindingSource;
             dgvHistorial.Location = new System.Drawing.Point(282, 52);
             dgvHistorial.Name = "dgvHistorial";
             dgvHistorial.ReadOnly = true;
             dgvHistorial.Size = new System.Drawing.Size(535, 268);
             dgvHistorial.TabIndex = 13;
-            // 
-            // fechaCreacionDataGridViewTextBoxColumn
-            // 
-            fechaCreacionDataGridViewTextBoxColumn.DataPropertyName = "FechaCreacion";
-            fechaCreacionDataGridViewTextBoxColumn.HeaderText = "Fecha";
-            fechaCreacionDataGridViewTextBoxColumn.Name = "fechaCreacionDataGridViewTextBoxColumn";
-            fechaCreacionDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // valorAnteriorDataGridViewTextBoxColumn
-            // 
-            valorAnteriorDataGridViewTextBoxColumn.DataPropertyName = "ValorAnterior";
-            valorAnteriorDataGridViewTextBoxColumn.HeaderText = "Anterior";
-            valorAnteriorDataGridViewTextBoxColumn.Name = "valorAnteriorDataGridViewTextBoxColumn";
-            valorAnteriorDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // valorNuevoDataGridViewTextBoxColumn
-            // 
-            valorNuevoDataGridViewTextBoxColumn.DataPropertyName = "ValorNuevo";
-            valorNuevoDataGridViewTextBoxColumn.HeaderText = "Nuevo";
-            valorNuevoDataGridViewTextBoxColumn.Name = "valorNuevoDataGridViewTextBoxColumn";
-            valorNuevoDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // motivoDataGridViewTextBoxColumn
-            // 
-            motivoDataGridViewTextBoxColumn.DataPropertyName = "Motivo";
-            motivoDataGridViewTextBoxColumn.HeaderText = "Motivo";
-            motivoDataGridViewTextBoxColumn.Name = "motivoDataGridViewTextBoxColumn";
-            motivoDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // idUsuarioDataGridViewTextBoxColumn
-            // 
-            idUsuarioDataGridViewTextBoxColumn.DataPropertyName = "IdUsuario";
-            idUsuarioDataGridViewTextBoxColumn.HeaderText = "Usuario";
-            idUsuarioDataGridViewTextBoxColumn.Name = "idUsuarioDataGridViewTextBoxColumn";
-            idUsuarioDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // historialParametroBindingSource
             // 
@@ -277,10 +236,5 @@
         private System.Windows.Forms.NumericUpDown nudDias;
         private System.Windows.Forms.DataGridView dgvHistorial;
         private System.Windows.Forms.BindingSource historialParametroBindingSource;
-        private System.Windows.Forms.DataGridViewTextBoxColumn fechaCreacionDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn valorAnteriorDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn valorNuevoDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn motivoDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idUsuarioDataGridViewTextBoxColumn;
     }
 }

@@ -9,6 +9,8 @@ namespace BLL.Interfaces;
 public interface IAuditoriaService
 {
     ResultadoOperacion ObtenerHistorialParametros(string clave);
+
+    ResultadoOperacion ObtenerTodoHistorialParametros();
     ResultadoOperacion ObtenerHistorialDescuentosProducto(int productoId);
     ResultadoOperacion ObtenerResumenAuditoria();
 }

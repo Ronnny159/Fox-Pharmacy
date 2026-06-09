@@ -22,6 +22,19 @@ public class HistorialParametroDAO : BaseDAO, IHistorialParametroDAO
         });
     }
 
+    public IEnumerable<HistorialParametro> ObtenerTodoHistorial()
+    {
+        var resultado = new List<HistorialParametro>();
+        EjecutarCursor("PKG_PHARMASMART_CONFIG.OBTENER_TODO_HISTORIAL_PARAMETROS",
+            cmd => { },
+            reader =>
+            {
+                while (reader.Read())
+                    resultado.Add(MapearHistorial(reader));
+            });
+        return resultado;
+    }
+
     public List<HistorialParametro> ObtenerPorParametro(string clave)
     {
         var lista = new List<HistorialParametro>();

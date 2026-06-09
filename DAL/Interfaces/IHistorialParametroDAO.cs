@@ -11,6 +11,8 @@ namespace DAL.Interfaces;
 public interface IHistorialParametroDAO
 {
     void Insertar(HistorialParametro historial);
+
+    IEnumerable<HistorialParametro> ObtenerTodoHistorial();
     List<HistorialParametro> ObtenerPorParametro(string clave);
     List<HistorialParametro> ObtenerPorUsuario(int usuarioId);
     List<HistorialParametro> ObtenerPorRangoFechas(DateTime desde, DateTime hasta);

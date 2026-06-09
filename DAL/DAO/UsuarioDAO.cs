@@ -2,6 +2,7 @@ using Oracle.ManagedDataAccess.Client;
 using DAL.Core;
 using DAL.Interfaces;
 using Entity;
+using System.Data;
 
 namespace DAL.DAO;
 
@@ -51,24 +52,42 @@ public class UsuarioDAO : BaseDAO, IUsuarioDAO
 
     public void Insertar(Usuario usuario)
     {
-        EjecutarProcedimiento("PKG_PHARMASMART_CONFIG.INSERTAR_USUARIO", cmd =>
-        {
-            cmd.Parameters.Add("p_user", OracleDbType.Varchar2).Value = usuario.NombreUsuario;
-            cmd.Parameters.Add("p_hash", OracleDbType.Varchar2).Value = usuario.HashContrasena;
-            cmd.Parameters.Add("p_nombre", OracleDbType.Varchar2).Value = usuario.NombreCompleto;
-            cmd.Parameters.Add("p_rol", OracleDbType.Char).Value = usuario.Rol;
-            cmd.Parameters.Add("p_doc", OracleDbType.Varchar2).Value = usuario.DocumentoIdentidad;
-        });
+        EjecutarProcedimientoConOut(
+            "PKG_PHARMASMART_CONFIG.REGISTRAR_USUARIO_PROC",
+            cmd =>
+            {
+                cmd.Parameters.Add("p_nombre_usuario", OracleDbType.Varchar2).Value = usuario.NombreUsuario;
+                cmd.Parameters.Add("p_password", OracleDbType.Varchar2).Value = usuario.HashContrasena;
+                cmd.Parameters.Add("p_nombre_completo", OracleDbType.Varchar2).Value = usuario.NombreCompleto;
+                cmd.Parameters.Add("p_rol", OracleDbType.Char).Value = usuario.Rol;
+                cmd.Parameters.Add("p_documento_identidad", OracleDbType.Varchar2).Value = usuario.DocumentoIdentidad;
+
+                // Parámetros OUT
+                cmd.Parameters.Add(new OracleParameter("p_success", OracleDbType.Boolean)
+                { Direction = ParameterDirection.Output });
+                cmd.Parameters.Add(new OracleParameter("p_mensaje", OracleDbType.Varchar2, 500)
+                { Direction = ParameterDirection.Output });
+            },
+            cmd =>
+            {
+                // Leer los OUT después de ejecutar
+                bool exito = cmd.Parameters["p_success"].Value?.ToString()?.ToUpper() == "TRUE";
+                string mensaje = cmd.Parameters["p_mensaje"].Value?.ToString() ?? string.Empty;
+
+                if (!exito)
+                    throw new Exception(mensaje);
+            });
     }
 
-    public void Actualizar(Usuario usuario)
+    public void Actualizar(Usuario usuario, int idAdministrador)
     {
         EjecutarProcedimiento("PKG_PHARMASMART_CONFIG.ACTUALIZAR_USUARIO", cmd =>
         {
             cmd.Parameters.Add("p_id_usuario", OracleDbType.Int32).Value = usuario.IdUsuario;
-            cmd.Parameters.Add("p_nombre", OracleDbType.Varchar2).Value = usuario.NombreCompleto;
+            cmd.Parameters.Add("p_nombre_completo", OracleDbType.Varchar2).Value = usuario.NombreCompleto;
             cmd.Parameters.Add("p_rol", OracleDbType.Char).Value = usuario.Rol;
             cmd.Parameters.Add("p_estado", OracleDbType.Char).Value = usuario.Estado;
+            cmd.Parameters.Add("p_id_administrador", OracleDbType.Int32).Value = idAdministrador;
         });
     }
 
@@ -106,5 +125,24 @@ public class UsuarioDAO : BaseDAO, IUsuarioDAO
     IEnumerable<Usuario> IUsuarioDAO.ObtenerTodos()
     {
         return ObtenerTodos();
+    }
+    public void CambiarEstado(int idUsuario, char nuevoEstado, int idAdministrador)
+    {
+        EjecutarProcedimiento("PKG_PHARMASMART_CONFIG.CAMBIAR_ESTADO_USUARIO", cmd =>
+        {
+            cmd.Parameters.Add("p_id_usuario", OracleDbType.Int32).Value = idUsuario;
+            cmd.Parameters.Add("p_nuevo_estado", OracleDbType.Char).Value = nuevoEstado;
+            cmd.Parameters.Add("p_id_administrador", OracleDbType.Int32).Value = idAdministrador;
+        });
+    }
+
+    public void ResetearContrasena(int idUsuario, string passwordNueva, int idAdministrador)
+    {
+        EjecutarProcedimiento("PKG_PHARMASMART_CONFIG.RESETEAR_CONTRASENA", cmd =>
+        {
+            cmd.Parameters.Add("p_id_usuario", OracleDbType.Int32).Value = idUsuario;
+            cmd.Parameters.Add("p_password_nueva", OracleDbType.Varchar2).Value = passwordNueva;
+            cmd.Parameters.Add("p_id_administrador", OracleDbType.Int32).Value = idAdministrador;
+        });
     }
 }

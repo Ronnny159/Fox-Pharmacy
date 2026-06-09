@@ -1,15 +1,16 @@
-﻿using System;
+﻿using BLL.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace GUI
 {
@@ -155,8 +156,8 @@ namespace GUI
         [SupportedOSPlatform("windows")]
         private void btnUsuarios_Click(object sender, EventArgs e)
         {
-            var usuariosForm = _serviceProvider.GetRequiredService < UsuariosForm > ();
-            // UsuariosForm requiere IUsuarioService e idAdministrador - el DI lo resuelve
+            var usuarioService = _serviceProvider.GetRequiredService<IUsuarioService>();
+            var usuariosForm = new UsuariosForm(usuarioService, _usuarioId);
             AbrirFormHijo(usuariosForm, sender);
         }
 
